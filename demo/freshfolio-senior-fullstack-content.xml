@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/"
+>
+<channel>
+	<title>Fresh Folio - Senior Full Stack Engineer Demo</title>
+	<link>https://example.com</link>
+	<description>Demo content seed for Fresh Folio theme - Senior Full Stack Engineer persona.</description>
+	<pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
+	<language>en-US</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://example.com</wp:base_site_url>
+	<wp:base_blog_url>https://example.com</wp:base_blog_url>
+
+	<wp:author>
+		<wp:author_id>1</wp:author_id>
+		<wp:author_login><![CDATA[freshfolio_demo]]></wp:author_login>
+		<wp:author_email><![CDATA[demo@example.com]]></wp:author_email>
+		<wp:author_display_name><![CDATA[Fresh Folio Demo]]></wp:author_display_name>
+		<wp:author_first_name><![CDATA[]]></wp:author_first_name>
+		<wp:author_last_name><![CDATA[]]></wp:author_last_name>
+	</wp:author>
+
+	<wp:category>
+		<wp:term_id>100</wp:term_id>
+		<wp:category_nicename><![CDATA[frontend]]></wp:category_nicename>
+		<wp:category_parent><![CDATA[]]></wp:category_parent>
+		<wp:cat_name><![CDATA[Frontend]]></wp:cat_name>
+		<wp:category_description><![CDATA[UI, design systems, and component-driven applications.]]></wp:category_description>
+	</wp:category>
+	<wp:category>
+		<wp:term_id>101</wp:term_id>
+		<wp:category_nicename><![CDATA[backend]]></wp:category_nicename>
+		<wp:category_parent><![CDATA[]]></wp:category_parent>
+		<wp:cat_name><![CDATA[Backend]]></wp:cat_name>
+		<wp:category_description><![CDATA[APIs, services, and server-side architecture.]]></wp:category_description>
+	</wp:category>
+	<wp:category>
+		<wp:term_id>102</wp:term_id>
+		<wp:category_nicename><![CDATA[data]]></wp:category_nicename>
+		<wp:category_parent><![CDATA[]]></wp:category_parent>
+		<wp:cat_name><![CDATA[Data]]></wp:cat_name>
+		<wp:category_description><![CDATA[Databases, pipelines, and data infrastructure.]]></wp:category_description>
+	</wp:category>
+	<wp:category>
+		<wp:term_id>103</wp:term_id>
+		<wp:category_nicename><![CDATA[devops]]></wp:category_nicename>
+		<wp:category_parent><![CDATA[]]></wp:category_parent>
+		<wp:cat_name><![CDATA[DevOps]]></wp:cat_name>
+		<wp:category_description><![CDATA[Infrastructure, deployment, and observability.]]></wp:category_description>
+	</wp:category>
+
+	<wp:tag>
+		<wp:term_id>200</wp:term_id>
+		<wp:tag_slug><![CDATA[react]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[React]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>201</wp:term_id>
+		<wp:tag_slug><![CDATA[nextjs]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[Next.js]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>202</wp:term_id>
+		<wp:tag_slug><![CDATA[typescript]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[TypeScript]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>203</wp:term_id>
+		<wp:tag_slug><![CDATA[nodejs]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[Node.js]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>204</wp:term_id>
+		<wp:tag_slug><![CDATA[postgresql]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[PostgreSQL]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>205</wp:term_id>
+		<wp:tag_slug><![CDATA[kubernetes]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[Kubernetes]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>206</wp:term_id>
+		<wp:tag_slug><![CDATA[graphql]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[GraphQL]]></wp:tag_name>
+	</wp:tag>
+	<wp:tag>
+		<wp:term_id>207</wp:term_id>
+		<wp:tag_slug><![CDATA[python]]></wp:tag_slug>
+		<wp:tag_name><![CDATA[Python]]></wp:tag_name>
+	</wp:tag>
+
+	<!-- PAGE: Projects -->
+	<item>
+		<title>Projects</title>
+		<link>https://example.com/projects/</link>
+		<pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?page_id=1001</guid>
+		<description></description>
+		<content:encoded><![CDATA[A catalog of shipped work across stacks and disciplines.]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>1001</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-30 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-05-30 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[projects]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+			<wp:meta_value><![CDATA[template-pages/template-projects.php]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PAGE: Skills -->
+	<item>
+		<title>Skills</title>
+		<link>https://example.com/skills/</link>
+		<pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?page_id=1002</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>1002</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-30 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-05-30 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[skills]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+			<wp:meta_value><![CDATA[template-pages/template-skills.php]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PAGE: Stats -->
+	<item>
+		<title>Stats</title>
+		<link>https://example.com/stats/</link>
+		<pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?page_id=1003</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>1003</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-30 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-05-30 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[stats]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+			<wp:meta_value><![CDATA[template-pages/template-stats.php]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PAGE: Contact -->
+	<item>
+		<title>Contact</title>
+		<link>https://example.com/contact/</link>
+		<pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?page_id=1004</guid>
+		<description></description>
+		<content:encoded><![CDATA[Have a project, a tricky bug, or a half-formed idea? Drop the details below and a reply will follow within one business day.]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>1004</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-30 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-05-30 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[contact]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>4</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+			<wp:meta_value><![CDATA[template-pages/template-contact.php]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_yoast_wpseo_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Let's build something together.]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PAGE: Services -->
+	<item>
+		<title>Services</title>
+		<link>https://example.com/services/</link>
+		<pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?page_id=1005</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>1005</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-30 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-05-30 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[services]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>5</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+			<wp:meta_value><![CDATA[template-pages/template-services.php]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+
+	<!-- PROJECT 1: SaaS analytics dashboard -->
+	<item>
+		<title>Realtime SaaS Analytics Dashboard</title>
+		<link>https://example.com/2025/saas-analytics-dashboard/</link>
+		<pubDate>Mon, 17 Mar 2025 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?p=2001</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Built the analytics core for a B2B SaaS platform handling 80M events per day. Replaced a hand-rolled PostgreSQL aggregation layer with a streaming pipeline that cut query latency from 12s to under 300ms at p95.</p>
+
+<p>Owned the work from architecture to handover: schema design, ClickHouse rollout, a TypeScript ingest service, the React dashboard frontend, and the on-call playbook the team uses today.</p>
+
+<h2>Outcome</h2>
+<ul>
+<li>p95 query latency: 12s -> 280ms</li>
+<li>Backfill of 18 months of historical data with zero downtime</li>
+<li>Internal NPS for the dashboard moved from -12 to +41 in 90 days</li>
+</ul>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Replaced a hand-rolled analytics pipeline with a streaming architecture. Query latency p95 dropped 40x. Shipped end-to-end from schema design to dashboard UI.]]></excerpt:encoded>
+		<wp:post_id>2001</wp:post_id>
+		<wp:post_date><![CDATA[2025-03-17 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2025-03-17 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[saas-analytics-dashboard]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="data"><![CDATA[Data]]></category>
+		<category domain="category" nicename="frontend"><![CDATA[Frontend]]></category>
+		<category domain="post_tag" nicename="typescript"><![CDATA[TypeScript]]></category>
+		<category domain="post_tag" nicename="react"><![CDATA[React]]></category>
+		<category domain="post_tag" nicename="postgresql"><![CDATA[PostgreSQL]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_year]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2024 -> 2025]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Lead engineer + architect]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_type]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Client engagement]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_status]]></wp:meta_key>
+			<wp:meta_value><![CDATA[live]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_live_url]]></wp:meta_key>
+			<wp:meta_value><![CDATA[https://example.com/case-studies/saas-analytics]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_github_url]]></wp:meta_key>
+			<wp:meta_value><![CDATA[]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_overview]]></wp:meta_key>
+			<wp:meta_value><![CDATA[A streaming analytics core for a B2B SaaS platform - built to replace a slow aggregation layer and unlock realtime dashboards for end customers.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_feature_blocks]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:16:"fa-solid fa-bolt";s:5:"title";s:18:"Streaming pipeline";s:5:"color";s:5:"green";s:8:"features";a:3:{i:0;s:41:"Kafka + ClickHouse ingest, 80M events/day";i:1;s:31:"Sub-300ms p95 dashboard queries";i:2;s:36:"Backfill 18mo history, zero downtime";}}i:1;a:4:{s:4:"icon";s:22:"fa-solid fa-chart-line";s:5:"title";s:11:"Realtime UI";s:5:"color";s:0:"";s:8:"features";a:3:{i:0;s:32:"React + TypeScript dashboard SPA";i:1;s:31:"Streaming chart updates via SSE";i:2;s:28:"Saved views + shareable URLs";}}i:2;a:4:{s:4:"icon";s:25:"fa-solid fa-shield-halved";s:5:"title";s:19:"Multi-tenant safety";s:5:"color";s:3:"red";s:8:"features";a:3:{i:0;s:45:"Row-level tenant isolation at the query layer";i:1;s:42:"Per-tenant rate limits + quota enforcement";i:2;s:36:"Audit log for every dashboard export";}}i:3;a:4:{s:4:"icon";s:16:"fa-solid fa-book";s:5:"title";s:8:"Handover";s:5:"color";s:6:"purple";s:8:"features";a:2:{i:0;s:37:"Runbook + on-call playbook documented";i:1;s:31:"Team trained on operating model";}}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_client]]></wp:meta_key>
+			<wp:meta_value><![CDATA[B2B SaaS platform (NDA)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_tech_stack]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:5:{i:0;a:4:{s:4:"icon";s:18:"fa-brands fa-react";s:10:"icon_color";s:4:"blue";s:4:"name";s:18:"React + TypeScript";s:5:"label";s:8:"Frontend";}i:1;a:4:{s:4:"icon";s:16:"fa-solid fa-bolt";s:10:"icon_color";s:6:"orange";s:4:"name";s:5:"Kafka";s:5:"label";s:9:"Streaming";}i:2;a:4:{s:4:"icon";s:20:"fa-solid fa-database";s:10:"icon_color";s:6:"purple";s:4:"name";s:10:"ClickHouse";s:5:"label";s:10:"OLAP store";}i:3;a:4:{s:4:"icon";s:20:"fa-brands fa-node-js";s:10:"icon_color";s:5:"green";s:4:"name";s:17:"Node.js + Fastify";s:5:"label";s:11:"Backend API";}i:4;a:4:{s:4:"icon";s:16:"fa-brands fa-aws";s:10:"icon_color";s:3:"red";s:4:"name";s:14:"AWS (EKS, MSK)";s:5:"label";s:5:"Infra";}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_key_features]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:6:{i:0;a:4:{s:4:"icon";s:16:"fa-solid fa-bolt";s:5:"color";s:6:"orange";s:5:"title";s:18:"Streaming pipeline";s:11:"description";s:90:"Kafka + ClickHouse ingest handles 80M events per day with sub-300ms p95 dashboard queries.";}i:1;a:4:{s:4:"icon";s:22:"fa-solid fa-chart-line";s:5:"color";s:4:"blue";s:5:"title";s:11:"Realtime UI";s:11:"description";s:88:"React SPA receives streaming chart updates over SSE with saved views and shareable URLs.";}i:2;a:4:{s:4:"icon";s:25:"fa-solid fa-shield-halved";s:5:"color";s:3:"red";s:5:"title";s:19:"Multi-tenant safety";s:11:"description";s:86:"Row-level tenant isolation at the query layer, per-tenant rate limits, full audit log.";}i:3;a:4:{s:4:"icon";s:34:"fa-solid fa-magnifying-glass-chart";s:5:"color";s:6:"purple";s:5:"title";s:13:"Slice + drill";s:11:"description";s:102:"Interactive dashboards with cohort filters, time-range comparisons, and drilldown to row-level events.";}i:4;a:4:{s:4:"icon";s:16:"fa-solid fa-book";s:5:"color";s:5:"green";s:5:"title";s:8:"Handover";s:11:"description";s:83:"Runbook, on-call playbook, and a trained internal team owning the system long-term.";}i:5;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:5:"color";s:0:"";s:5:"title";s:10:"SLO-driven";s:11:"description";s:85:"Per-route SLO + error-budget dashboards surfaced in Grafana for the on-call rotation.";}}]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PROJECT 2: API gateway -->
+	<item>
+		<title>Multi-tenant API Gateway</title>
+		<link>https://example.com/2024/api-gateway/</link>
+		<pubDate>Tue, 12 Nov 2024 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?p=2002</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Designed and built a multi-tenant API gateway in Go for a fintech platform serving 200+ enterprise customers. Replaced an aging NGINX-based routing layer that had become a deploy bottleneck.</p>
+
+<p>The new gateway brought per-tenant rate limiting, OAuth2 introspection, and request shaping into one observable service. Saved the team an estimated 30 engineering hours per week previously spent on routing tickets.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Go-based API gateway replacing an NGINX bottleneck. Per-tenant rate limits, OAuth2, and a single observable choke point.]]></excerpt:encoded>
+		<wp:post_id>2002</wp:post_id>
+		<wp:post_date><![CDATA[2024-11-12 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2024-11-12 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[api-gateway]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="backend"><![CDATA[Backend]]></category>
+		<category domain="post_tag" nicename="graphql"><![CDATA[GraphQL]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_year]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2024]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Architect + senior engineer]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_type]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Client engagement]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_status]]></wp:meta_key>
+			<wp:meta_value><![CDATA[live]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_live_url]]></wp:meta_key>
+			<wp:meta_value><![CDATA[]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_github_url]]></wp:meta_key>
+			<wp:meta_value><![CDATA[]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_overview]]></wp:meta_key>
+			<wp:meta_value><![CDATA[A Go-based, observable API gateway built to replace an aging NGINX routing layer for a fintech platform.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_feature_blocks]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:18:"fa-solid fa-shield";s:5:"title";s:18:"Per-tenant control";s:5:"color";s:5:"green";s:8:"features";a:3:{i:0;s:26:"OAuth2 token introspection";i:1;s:31:"Per-tenant rate limits + quotas";i:2;s:27:"Request shaping & rewriting";}}i:1;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:5:"title";s:10:"Observable";s:5:"color";s:0:"";s:8:"features";a:3:{i:0;s:31:"OpenTelemetry traces end-to-end";i:1;s:24:"Per-route SLO dashboards";i:2;s:33:"Error budgets surfaced in Grafana";}}i:2;a:4:{s:4:"icon";s:16:"fa-solid fa-lock";s:5:"title";s:13:"Hardened edge";s:5:"color";s:3:"red";s:8:"features";a:3:{i:0;s:34:"mTLS between gateway and upstreams";i:1;s:31:"WAF rules tuned per tenant tier";i:2;s:37:"Auto-revocation on compromised tokens";}}i:3;a:4:{s:4:"icon";s:18:"fa-solid fa-rotate";s:5:"title";s:21:"Zero-downtime cutover";s:5:"color";s:6:"purple";s:8:"features";a:3:{i:0;s:36:"Shadow traffic mirroring for 2 weeks";i:1;s:25:"Per-route gradual rollout";i:2;s:28:"Rollback in under 60 seconds";}}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_client]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Fintech platform (200+ enterprise customers)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_tech_stack]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:19:"fa-brands fa-golang";s:10:"icon_color";s:4:"blue";s:4:"name";s:2:"Go";s:5:"label";s:12:"Gateway core";}i:1;a:4:{s:4:"icon";s:18:"fa-solid fa-shield";s:10:"icon_color";s:3:"red";s:4:"name";s:13:"OAuth2 / mTLS";s:5:"label";s:4:"Auth";}i:2;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:10:"icon_color";s:5:"green";s:4:"name";s:13:"OpenTelemetry";s:5:"label";s:13:"Observability";}i:3;a:4:{s:4:"icon";s:19:"fa-brands fa-docker";s:10:"icon_color";s:6:"purple";s:4:"name";s:10:"Kubernetes";s:5:"label";s:7:"Runtime";}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_key_features]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:6:{i:0;a:4:{s:4:"icon";s:18:"fa-solid fa-shield";s:5:"color";s:5:"green";s:5:"title";s:18:"Per-tenant control";s:11:"description";s:91:"OAuth2 token introspection, per-tenant rate limits, quota enforcement, and request shaping.";}i:1;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:5:"color";s:4:"blue";s:5:"title";s:15:"Observable edge";s:11:"description";s:91:"End-to-end OpenTelemetry traces with per-route SLO dashboards and error budgets in Grafana.";}i:2;a:4:{s:4:"icon";s:16:"fa-solid fa-lock";s:5:"color";s:3:"red";s:5:"title";s:8:"Hardened";s:11:"description";s:101:"mTLS between gateway and upstreams, WAF rules per tenant tier, auto-revocation on compromised tokens.";}i:3;a:4:{s:4:"icon";s:18:"fa-solid fa-rotate";s:5:"color";s:6:"purple";s:5:"title";s:21:"Zero-downtime cutover";s:11:"description";s:96:"Shadow traffic mirroring for two weeks, per-route gradual rollout, rollback in under 60 seconds.";}i:4;a:4:{s:4:"icon";s:36:"fa-solid fa-arrows-split-up-and-left";s:5:"color";s:6:"orange";s:5:"title";s:13:"Smart routing";s:11:"description";s:96:"Weighted routing, canary splits, header-based experiments without redeploying upstream services.";}i:5;a:4:{s:4:"icon";s:15:"fa-solid fa-key";s:5:"color";s:0:"";s:5:"title";s:18:"Secrets discipline";s:11:"description";s:96:"Vault-issued short-lived credentials for upstream services, with rotation hooks and audit trail.";}}]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PROJECT 3: Internal tooling -->
+	<item>
+		<title>Internal Engineering Platform</title>
+		<link>https://example.com/2024/internal-platform/</link>
+		<pubDate>Mon, 22 Jul 2024 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?p=2003</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Bootstrapped an internal engineering platform from scratch for a 60-person product team. Self-service environments, deploy pipelines, secrets management, and a service catalog - all behind one CLI.</p>
+
+<p>Reduced "first commit to production" lead time from 9 days to 90 minutes for new hires.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Self-service developer platform - environments, deploys, secrets, catalog. New-hire onboarding from 9 days to 90 minutes.]]></excerpt:encoded>
+		<wp:post_id>2003</wp:post_id>
+		<wp:post_date><![CDATA[2024-07-22 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2024-07-22 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[internal-platform]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="devops"><![CDATA[DevOps]]></category>
+		<category domain="post_tag" nicename="kubernetes"><![CDATA[Kubernetes]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_year]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2023 -> 2024]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Platform lead]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_type]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Internal tool]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_status]]></wp:meta_key>
+			<wp:meta_value><![CDATA[live]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_overview]]></wp:meta_key>
+			<wp:meta_value><![CDATA[A self-service developer platform built from scratch for a 60-person product team - environments, deploys, secrets, and a service catalog behind one CLI.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_feature_blocks]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:17:"fa-solid fa-cubes";s:5:"title";s:25:"Self-service environments";s:5:"color";s:5:"green";s:8:"features";a:3:{i:0;s:39:"Ephemeral preview envs per pull request";i:1;s:34:"One-CLI bootstrap for new services";i:2;s:39:"Service catalog with ownership metadata";}}i:1;a:4:{s:4:"icon";s:22:"fa-solid fa-truck-fast";s:5:"title";s:16:"Deploy pipelines";s:5:"color";s:0:"";s:8:"features";a:3:{i:0;s:32:"GitOps-driven Kubernetes deploys";i:1;s:40:"Progressive rollout + automated rollback";i:2;s:37:"Audit log for every production change";}}i:2;a:4:{s:4:"icon";s:21:"fa-solid fa-chart-pie";s:5:"title";s:17:"Developer signals";s:5:"color";s:3:"red";s:8:"features";a:3:{i:0;s:35:"DORA metrics piped to weekly review";i:1;s:39:"Per-service SLO + error-budget tracking";i:2;s:36:"Onboarding survey loop for new hires";}}i:3;a:4:{s:4:"icon";s:15:"fa-solid fa-key";s:5:"title";s:16:"Secrets & policy";s:5:"color";s:6:"purple";s:8:"features";a:3:{i:0;s:29:"Vault-backed secret injection";i:1;s:34:"OPA policies enforced at admission";i:2;s:41:"New-hire to first prod commit: 90 minutes";}}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_client]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Series-C SaaS (45-engineer org)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_tech_stack]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:5:{i:0;a:4:{s:4:"icon";s:19:"fa-brands fa-docker";s:10:"icon_color";s:4:"blue";s:4:"name";s:10:"Kubernetes";s:5:"label";s:13:"Orchestration";}i:1;a:4:{s:4:"icon";s:23:"fa-solid fa-code-branch";s:10:"icon_color";s:6:"purple";s:4:"name";s:6:"ArgoCD";s:5:"label";s:6:"GitOps";}i:2;a:4:{s:4:"icon";s:15:"fa-solid fa-key";s:10:"icon_color";s:3:"red";s:4:"name";s:5:"Vault";s:5:"label";s:7:"Secrets";}i:3;a:4:{s:4:"icon";s:25:"fa-solid fa-shield-halved";s:10:"icon_color";s:5:"green";s:4:"name";s:3:"OPA";s:5:"label";s:6:"Policy";}i:4;a:4:{s:4:"icon";s:21:"fa-solid fa-chart-pie";s:10:"icon_color";s:6:"orange";s:4:"name";s:15:"Grafana + Tempo";s:5:"label";s:9:"Telemetry";}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_key_features]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:6:{i:0;a:4:{s:4:"icon";s:17:"fa-solid fa-cubes";s:5:"color";s:5:"green";s:5:"title";s:17:"Self-service envs";s:11:"description";s:84:"Ephemeral preview environments per pull request, one-CLI bootstrap for new services.";}i:1;a:4:{s:4:"icon";s:22:"fa-solid fa-truck-fast";s:5:"color";s:4:"blue";s:5:"title";s:16:"Deploy pipelines";s:11:"description";s:95:"GitOps-driven Kubernetes deploys with progressive rollout and automated rollback on SLO breach.";}i:2;a:4:{s:4:"icon";s:21:"fa-solid fa-chart-pie";s:5:"color";s:3:"red";s:5:"title";s:17:"Developer signals";s:11:"description";s:83:"DORA metrics piped to weekly review with per-service SLO and error-budget tracking.";}i:3;a:4:{s:4:"icon";s:15:"fa-solid fa-key";s:5:"color";s:6:"purple";s:5:"title";s:16:"Secrets + policy";s:11:"description";s:90:"Vault-backed secret injection plus OPA policies enforced at admission across all clusters.";}i:4;a:4:{s:4:"icon";s:18:"fa-solid fa-rocket";s:5:"color";s:6:"orange";s:5:"title";s:16:"Onboarding speed";s:11:"description";s:99:"New-hire to first production commit cut from two weeks to 90 minutes via service-template scaffold.";}i:5;a:4:{s:4:"icon";s:23:"fa-solid fa-stethoscope";s:5:"color";s:0:"";s:5:"title";s:19:"Reliability culture";s:11:"description";s:92:"Onboarding survey loop, per-team postmortem template, and shared incident response runbooks.";}}]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PROJECT 4: Mobile app -->
+	<item>
+		<title>Cross-Platform Field Service App</title>
+		<link>https://example.com/2024/field-service-app/</link>
+		<pubDate>Tue, 09 Apr 2024 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?p=2004</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>React Native app for field technicians - offline-first, syncs jobs and parts inventory against a central API. Replaced a paper + clipboard workflow used by 400+ engineers.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Offline-first React Native app for 400+ field engineers. Job tracking, parts inventory, and a sync engine designed for spotty rural connectivity.]]></excerpt:encoded>
+		<wp:post_id>2004</wp:post_id>
+		<wp:post_date><![CDATA[2024-04-09 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2024-04-09 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[field-service-app]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="frontend"><![CDATA[Frontend]]></category>
+		<category domain="post_tag" nicename="react"><![CDATA[React]]></category>
+		<category domain="post_tag" nicename="typescript"><![CDATA[TypeScript]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_year]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2024]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Lead mobile engineer]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_type]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Client engagement]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_status]]></wp:meta_key>
+			<wp:meta_value><![CDATA[live]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_overview]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Offline-first React Native app for 400+ field engineers replacing a paper + clipboard workflow - job tracking, parts inventory, and a sync engine designed for spotty rural connectivity.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_feature_blocks]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:16:"fa-solid fa-wifi";s:5:"title";s:18:"Offline-first sync";s:5:"color";s:5:"green";s:8:"features";a:3:{i:0;s:30:"Conflict-resolving local queue";i:1;s:38:"Background sync over flaky connections";i:2;s:27:"Encrypted on-device storage";}}i:1;a:4:{s:4:"icon";s:25:"fa-solid fa-mobile-screen";s:5:"title";s:8:"Field UX";s:5:"color";s:0:"";s:8:"features";a:3:{i:0;s:36:"One-handed job flow for gloved hands";i:1;s:26:"Barcode + NFC parts lookup";i:2;s:38:"Photo capture with auto-attach to jobs";}}i:2;a:4:{s:4:"icon";s:24:"fa-solid fa-location-dot";s:5:"title";s:20:"Routing intelligence";s:5:"color";s:3:"red";s:8:"features";a:3:{i:0;s:32:"GPS breadcrumbs for SLA evidence";i:1;s:40:"ETA recompute on traffic + cancellations";i:2;s:29:"Skills-based dispatch routing";}}i:3;a:4:{s:4:"icon";s:25:"fa-solid fa-boxes-stacked";s:5:"title";s:20:"Inventory + dispatch";s:5:"color";s:6:"purple";s:8:"features";a:3:{i:0;s:31:"Live parts availability per van";i:1;s:26:"Route-aware job assignment";i:2;s:46:"Replaced clipboard workflow for 400+ engineers";}}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_client]]></wp:meta_key>
+			<wp:meta_value><![CDATA[National HVAC operator (400+ engineers)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_tech_stack]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:18:"fa-brands fa-react";s:10:"icon_color";s:4:"blue";s:4:"name";s:12:"React Native";s:5:"label";s:6:"Mobile";}i:1;a:4:{s:4:"icon";s:20:"fa-solid fa-database";s:10:"icon_color";s:6:"purple";s:4:"name";s:21:"SQLite + WatermelonDB";s:5:"label";s:11:"Local store";}i:2;a:4:{s:4:"icon";s:17:"fa-solid fa-cloud";s:10:"icon_color";s:5:"green";s:4:"name";s:11:"GraphQL API";s:5:"label";s:12:"Sync backend";}i:3;a:4:{s:4:"icon";s:24:"fa-solid fa-location-dot";s:10:"icon_color";s:3:"red";s:4:"name";s:6:"Mapbox";s:5:"label";s:7:"Routing";}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_key_features]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:6:{i:0;a:4:{s:4:"icon";s:16:"fa-solid fa-wifi";s:5:"color";s:5:"green";s:5:"title";s:18:"Offline-first sync";s:11:"description";s:106:"Conflict-resolving local queue keeps jobs editable on flaky connections, with encrypted on-device storage.";}i:1;a:4:{s:4:"icon";s:25:"fa-solid fa-mobile-screen";s:5:"color";s:4:"blue";s:5:"title";s:8:"Field UX";s:11:"description";s:101:"One-handed job flow built for gloved hands, with barcode + NFC parts lookup and inline photo capture.";}i:2;a:4:{s:4:"icon";s:24:"fa-solid fa-location-dot";s:5:"color";s:3:"red";s:5:"title";s:20:"Routing intelligence";s:11:"description";s:90:"GPS breadcrumbs for SLA evidence, ETA recompute on traffic, skills-based dispatch routing.";}i:3;a:4:{s:4:"icon";s:25:"fa-solid fa-boxes-stacked";s:5:"color";s:6:"purple";s:5:"title";s:20:"Inventory + dispatch";s:11:"description";s:101:"Live parts availability per van with route-aware job assignment replacing the old clipboard workflow.";}i:4;a:4:{s:4:"icon";s:18:"fa-solid fa-camera";s:5:"color";s:6:"orange";s:5:"title";s:14:"Photo evidence";s:11:"description";s:100:"Photos auto-attach to jobs, sync once back on Wi-Fi, and become part of the customer service report.";}i:5;a:4:{s:4:"icon";s:27:"fa-solid fa-clipboard-check";s:5:"color";s:0:"";s:5:"title";s:11:"Audit trail";s:11:"description";s:94:"Every status change is timestamped + geotagged for downstream warranty + compliance reporting.";}}]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PROJECT 5: E-commerce migration -->
+	<item>
+		<title>Headless E-commerce Migration</title>
+		<link>https://example.com/2023/headless-ecommerce/</link>
+		<pubDate>Mon, 18 Dec 2023 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?p=2005</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Migrated a legacy Magento storefront to a headless Next.js + Commerce.js architecture. Improved Core Web Vitals from amber to all-green, doubled mobile conversion in 90 days post-launch.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Magento -> headless Next.js migration. Core Web Vitals all-green, mobile conversion 2x in 90 days post-launch.]]></excerpt:encoded>
+		<wp:post_id>2005</wp:post_id>
+		<wp:post_date><![CDATA[2023-12-18 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2023-12-18 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[headless-ecommerce]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="frontend"><![CDATA[Frontend]]></category>
+		<category domain="category" nicename="backend"><![CDATA[Backend]]></category>
+		<category domain="post_tag" nicename="nextjs"><![CDATA[Next.js]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_year]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2023]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Tech lead]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_type]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Client engagement]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_status]]></wp:meta_key>
+			<wp:meta_value><![CDATA[live]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_overview]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Migrated a legacy Magento storefront to a headless Next.js + Commerce.js architecture - Core Web Vitals all-green, mobile conversion doubled in 90 days post-launch.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_feature_blocks]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:5:"title";s:20:"Performance overhaul";s:5:"color";s:5:"green";s:8:"features";a:3:{i:0;s:35:"Core Web Vitals all-green on mobile";i:1;s:25:"LCP cut from 4.1s to 1.3s";i:2;s:28:"Edge-rendered category pages";}}i:1;a:4:{s:4:"icon";s:23:"fa-solid fa-layer-group";s:5:"title";s:21:"Headless architecture";s:5:"color";s:0:"";s:8:"features";a:3:{i:0;s:36:"Next.js storefront + Commerce.js API";i:1;s:33:"Incremental migration off Magento";i:2;s:36:"Shared design tokens across surfaces";}}i:2;a:4:{s:4:"icon";s:25:"fa-solid fa-cart-shopping";s:5:"title";s:16:"Checkout rebuild";s:5:"color";s:3:"red";s:8:"features";a:3:{i:0;s:42:"Single-page checkout with Apple/Google Pay";i:1;s:34:"Address autocomplete + tax preview";i:2;s:38:"Stripe + PayPal split with retry logic";}}i:3;a:4:{s:4:"icon";s:22:"fa-solid fa-chart-line";s:5:"title";s:15:"Business impact";s:5:"color";s:6:"purple";s:8:"features";a:3:{i:0;s:36:"Mobile conversion doubled in 90 days";i:1;s:29:"Checkout abandonment down 22%";i:2;s:40:"Editorial team self-serves merchandising";}}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_client]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Mid-market apparel brand]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_tech_stack]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:5:{i:0;a:4:{s:4:"icon";s:18:"fa-brands fa-react";s:10:"icon_color";s:4:"blue";s:4:"name";s:7:"Next.js";s:5:"label";s:10:"Storefront";}i:1;a:4:{s:4:"icon";s:23:"fa-solid fa-layer-group";s:10:"icon_color";s:6:"purple";s:4:"name";s:15:"Commerce.js API";s:5:"label";s:17:"Headless commerce";}i:2;a:4:{s:4:"icon";s:21:"fa-brands fa-stripe-s";s:10:"icon_color";s:5:"green";s:4:"name";s:6:"Stripe";s:5:"label";s:8:"Payments";}i:3;a:4:{s:4:"icon";s:28:"fa-solid fa-magnifying-glass";s:10:"icon_color";s:6:"orange";s:4:"name";s:7:"Algolia";s:5:"label";s:6:"Search";}i:4;a:4:{s:4:"icon";s:17:"fa-solid fa-cloud";s:10:"icon_color";s:3:"red";s:4:"name";s:11:"Vercel edge";s:5:"label";s:7:"Hosting";}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_key_features]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:6:{i:0;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:5:"color";s:5:"green";s:5:"title";s:20:"Performance overhaul";s:11:"description";s:93:"LCP cut from 4.1s to 1.3s, all Core Web Vitals green on mobile, edge-rendered category pages.";}i:1;a:4:{s:4:"icon";s:23:"fa-solid fa-layer-group";s:5:"color";s:4:"blue";s:5:"title";s:21:"Headless architecture";s:11:"description";s:90:"Next.js storefront paired with Commerce.js API, migrated incrementally off legacy Magento.";}i:2;a:4:{s:4:"icon";s:25:"fa-solid fa-cart-shopping";s:5:"color";s:3:"red";s:5:"title";s:16:"Checkout rebuild";s:11:"description";s:99:"Single-page checkout with Apple/Google Pay, address autocomplete, Stripe + PayPal split with retry.";}i:3;a:4:{s:4:"icon";s:22:"fa-solid fa-chart-line";s:5:"color";s:6:"purple";s:5:"title";s:15:"Business impact";s:11:"description";s:109:"Mobile conversion doubled within 90 days, checkout abandonment down 22%, editorial self-serves merchandising.";}i:4;a:4:{s:4:"icon";s:28:"fa-solid fa-magnifying-glass";s:5:"color";s:6:"orange";s:5:"title";s:14:"Instant search";s:11:"description";s:91:"Algolia-backed predictive search with synonyms and merchandising rules, sub-100ms response.";}i:5;a:4:{s:4:"icon";s:17:"fa-solid fa-flask";s:5:"color";s:0:"";s:5:"title";s:19:"A/B experimentation";s:11:"description";s:97:"Edge-rendered variants powered by GrowthBook, with per-experiment guardrails on revenue + bounce.";}}]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- PROJECT 6: Open source -->
+	<item>
+		<title>Open Source: Postgres Migration Diff Tool</title>
+		<link>https://example.com/2025/pg-migration-diff/</link>
+		<pubDate>Fri, 02 May 2025 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[freshfolio_demo]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?p=2006</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>A CLI that diffs PostgreSQL schemas across environments and outputs idempotent migration SQL. Written in Python, MIT-licensed, ~3k stars on GitHub.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Python CLI that diffs PostgreSQL schemas across environments and outputs idempotent migration SQL. MIT-licensed.]]></excerpt:encoded>
+		<wp:post_id>2006</wp:post_id>
+		<wp:post_date><![CDATA[2025-05-02 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2025-05-02 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[pg-migration-diff]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="data"><![CDATA[Data]]></category>
+		<category domain="post_tag" nicename="python"><![CDATA[Python]]></category>
+		<category domain="post_tag" nicename="postgresql"><![CDATA[PostgreSQL]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_year]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2025 -> ongoing]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Solo maintainer]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_type]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Open source]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_status]]></wp:meta_key>
+			<wp:meta_value><![CDATA[in-progress]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_github_url]]></wp:meta_key>
+			<wp:meta_value><![CDATA[https://github.com/your-handle/pg-migration-diff]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_overview]]></wp:meta_key>
+			<wp:meta_value><![CDATA[An MIT-licensed Python CLI that diffs PostgreSQL schemas across environments and outputs idempotent migration SQL - ~3k GitHub stars, used in production by 40+ teams.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_feature_blocks]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:23:"fa-solid fa-code-branch";s:5:"title";s:18:"Schema diff engine";s:5:"color";s:5:"green";s:8:"features";a:3:{i:0;s:43:"Detects column, index, and constraint drift";i:1;s:38:"Handles partitioned + inherited tables";i:2;s:32:"Outputs idempotent migration SQL";}}i:1;a:4:{s:4:"icon";s:20:"fa-solid fa-terminal";s:5:"title";s:14:"CLI ergonomics";s:5:"color";s:0:"";s:8:"features";a:3:{i:0;s:37:"Dry-run mode with colored diff output";i:1;s:32:"Pipeable JSON for CI integration";i:2;s:49:"Single static binary, no Postgres client required";}}i:2;a:4:{s:4:"icon";s:17:"fa-solid fa-flask";s:5:"title";s:10:"Safety net";s:5:"color";s:3:"red";s:8:"features";a:3:{i:0;s:39:"Schema snapshot diffing in test runners";i:1;s:45:"Refuses destructive ops without explicit flag";i:2;s:35:"Per-environment policy file support";}}i:3;a:4:{s:4:"icon";s:19:"fa-brands fa-github";s:5:"title";s:11:"Open source";s:5:"color";s:6:"purple";s:8:"features";a:3:{i:0;s:30:"MIT-licensed, ~3k GitHub stars";i:1;s:31:"Used by 40+ teams in production";i:2;s:43:"Contributor guide + monthly release cadence";}}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_client]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Open source (self)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_tech_stack]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:4:{i:0;a:4:{s:4:"icon";s:15:"fa-solid fa-gem";s:10:"icon_color";s:3:"red";s:4:"name";s:4:"Rust";s:5:"label";s:4:"Core";}i:1;a:4:{s:4:"icon";s:20:"fa-solid fa-database";s:10:"icon_color";s:4:"blue";s:4:"name";s:10:"PostgreSQL";s:5:"label";s:9:"Target DB";}i:2;a:4:{s:4:"icon";s:20:"fa-solid fa-terminal";s:10:"icon_color";s:6:"purple";s:4:"name";s:10:"CLI (clap)";s:5:"label";s:9:"Interface";}i:3;a:4:{s:4:"icon";s:19:"fa-brands fa-github";s:10:"icon_color";s:0:"";s:4:"name";s:14:"GitHub Actions";s:5:"label";s:2:"CI";}}]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_freshfolio_key_features]]></wp:meta_key>
+			<wp:meta_value><![CDATA[a:6:{i:0;a:4:{s:4:"icon";s:23:"fa-solid fa-code-branch";s:5:"color";s:5:"green";s:5:"title";s:18:"Schema diff engine";s:11:"description";s:104:"Detects column, index, and constraint drift across partitioned + inherited tables, emits idempotent SQL.";}i:1;a:4:{s:4:"icon";s:20:"fa-solid fa-terminal";s:5:"color";s:4:"blue";s:5:"title";s:14:"CLI ergonomics";s:11:"description";s:94:"Dry-run mode with colored diff output, pipeable JSON for CI integration, single static binary.";}i:2;a:4:{s:4:"icon";s:17:"fa-solid fa-flask";s:5:"color";s:3:"red";s:5:"title";s:10:"Safety net";s:11:"description";s:103:"Schema snapshot diffing in test runners, refuses destructive ops without explicit flag, per-env policy.";}i:3;a:4:{s:4:"icon";s:19:"fa-brands fa-github";s:5:"color";s:6:"purple";s:5:"title";s:11:"Open source";s:11:"description";s:93:"MIT-licensed with ~3k GitHub stars, used in production by 40+ teams, monthly release cadence.";}i:4;a:4:{s:4:"icon";s:22:"fa-solid fa-gauge-high";s:5:"color";s:6:"orange";s:5:"title";s:19:"Fast on big schemas";s:11:"description";s:98:"Streams catalog queries to keep memory bounded; diffs a 4k-table schema in under a second locally.";}i:5;a:4:{s:4:"icon";s:16:"fa-solid fa-book";s:5:"color";s:0:"";s:5:"title";s:14:"Docs + recipes";s:11:"description";s:96:"Project recipes for the most common migration shapes plus a contributor guide for new resolvers.";}}]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+</channel>
+</rss>

@@ -1,0 +1,16 @@
+{
+  "name": "freshfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build for the Fresh Folio WordPress theme.",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "npx tailwindcss -i ./src/freshfolio.css -o ./assets/css/theme.css --minify",
+    "build:js": "npx esbuild assets/js/contact-form.js assets/js/contact-form-wizard.js assets/js/lightbox.js assets/js/navigation.js assets/js/scroll-to-top.js assets/js/search-palette.js --minify --target=es2017 --outdir=assets/js --out-extension:.js=.min.js",
+    "watch": "npx tailwindcss -i ./src/freshfolio.css -o ./assets/css/theme.css --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

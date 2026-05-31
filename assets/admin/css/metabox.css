@@ -1,0 +1,82 @@
+.freshfolio-mb {
+  display: grid;
+  gap: 14px;
+}
+
+.freshfolio-mb-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.freshfolio-mb-row label {
+  font-weight: 600;
+  padding-top: 6px;
+}
+
+.freshfolio-mb-row input[type="text"],
+.freshfolio-mb-row input[type="url"],
+.freshfolio-mb-row select,
+.freshfolio-mb-row textarea {
+  width: 100%;
+  max-width: 640px;
+}
+
+.freshfolio-mb-row textarea {
+  min-height: 100px;
+}
+
+.freshfolio-mb-shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.freshfolio-mb-shot {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.freshfolio-mb-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccd0d4;
+}
+
+.freshfolio-mb-shot button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.freshfolio-mb-block {
+  border: 1px solid #ccd0d4;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.freshfolio-mb-block-features {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.freshfolio-mb-block-features .feat {
+  display: flex;
+  gap: 6px;
+}
+
+.freshfolio-mb-block-features input {
+  flex: 1;
+}
+
+.freshfolio-block-remove-right {
+  float: right;
+}

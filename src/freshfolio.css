@@ -1,0 +1,4484 @@
+/* =========================================================================
+ * Freshfolio theme stylesheet
+ *
+ * ========================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+ * Global @keyframes used by raw `animation:` declarations.
+ * Tailwind only emits keyframes that back utility classes, so animations
+ * referenced via the `animation:` property need their @keyframes here.
+ * ========================================================================= */
+
+@keyframes panel-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* iOS-safe scroll lock applied while a full-screen overlay is open.
+ * JS sets `top: -<scrollY>px` and restores scroll position on close. */
+body.freshfolio-palette-open,
+body.freshfolio-lightbox-open {
+  position: fixed;
+  width: 100%;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+}
+
+/* =========================================================================
+ * 1. BASE LAYER
+ * Document-level resets, keyboard-focus styling, and the accessibility
+ * skip-link visibility rules.
+ * ========================================================================= */
+
+@layer base {
+  /* Smooth in-page anchor scrolling for skip-link + same-page hash links. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Document body. Applies the theme palette + typography token set and
+   * locks horizontal scroll so card hover translations cannot leak. */
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Text-selection highlight tuned to the accent blue. */
+  ::selection {
+    background: rgba(0, 113, 227, 0.18);
+    color: #1d1d1f;
+  }
+
+  /* Visible keyboard focus ring for every interactive primitive.
+   * Mouse focus is suppressed by :focus-visible. */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Visually hidden but still announced by screen readers. Used for the
+   * skip-link target, palette label, and other off-screen copy. */
+  .screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+  }
+
+  /* Skip-link reveal state. Pops the link into the top-left corner when
+   * keyboard focus reaches it, then disappears again on blur. */
+  .screen-reader-text:focus {
+    background-color: #fff;
+    clip: auto !important;
+    clip-path: none;
+    color: #1d1d1f;
+    display: block;
+    font-weight: 700;
+    height: auto;
+    left: 1rem;
+    line-height: normal;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    top: 1rem;
+    width: auto;
+    z-index: 100000;
+  }
+}
+
+/* =========================================================================
+ * 2. COMPONENTS LAYER
+ * Reusable building blocks (containers, sections, cards, pills, buttons,
+ * header / footer chrome, page-specific blocks). All rules live inside
+ * @layer components so utilities still beat them in specificity.
+ * ========================================================================= */
+
+@layer components {
+  /* Full-width fluid container used for hero / archive / work-grid sections.
+   * Max width is supplied by the responsive breakpoint rules at the bottom
+   * of the file. */
+  .container-bento {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Reading-width container used for prose pages and the contact hero. */
+  .container-narrow {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Default vertical rhythm for major sections (home hero, CTA, etc.). */
+  .section-bento {
+    padding: 80px 0;
+  }
+
+  /* Tighter spacing for "between" sections (work grid, screenshots,
+   * feature blocks, related posts, prev/next). */
+  .section-tight {
+    padding: 56px 0;
+  }
+
+  /* Uppercase eyebrow label that introduces a section.
+   * Used by every hero block (home / contact / stats / single project). */
+  .section-label {
+    @apply inline-block text-accent font-bold uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+
+  /* Base styling for all H1/H2 display headlines.
+   * Variants below (.h-hero / .h-section / .h-card) supply the size scale. */
+  .headline {
+    @apply font-extrabold;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* Hero-level headline (fluid clamp). Used by home hero, contact hero,
+   * project page hero, archive hero. */
+  .h-hero {
+    font-size: clamp(40px, 6vw, 72px);
+  }
+
+  /* Mid-size section headline used inside skills, work, etc. */
+  .h-section {
+    font-size: clamp(28px, 4vw, 44px);
+  }
+
+  /* Card-level heading inside work-grid cards, info-stack cards, and
+   * related-posts cards. */
+  .h-card {
+    @apply font-bold;
+    font-size: clamp(20px, 2.4vw, 22px);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  /* Secondary body copy color used for lead paragraphs and small labels. */
+  .body-muted {
+    @apply text-muted;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Generic card shell with subtle hover lift. Used by skill cards,
+   * stat cards, FAQ cards, contact form card, info-stack cards, 404 card. */
+  .card {
+    @apply bg-surface-card rounded-card shadow-bento-sm border border-subtle p-8;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .card:hover {
+    @apply shadow-bento-md;
+    transform: translateY(-2px);
+  }
+
+  /* Card variant that hosts a flush image at the top (work-grid posts,
+   * related posts, single-post hero thumbnail). Same shadow/hover as
+   * .card but with `overflow: hidden` so the image is clipped to the
+   * rounded corner. */
+  .card-media {
+    @apply bg-surface-card rounded-card shadow-bento-sm border border-subtle overflow-hidden;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .card-media:hover {
+    @apply shadow-bento-md;
+    transform: translateY(-2px);
+  }
+
+  /* Static card variant (no hover lift). Used by informational cards
+   * on the single-project page (Project Details bento, Key Features). */
+  .card-static {
+    @apply bg-surface-card rounded-card shadow-bento-sm border border-subtle p-8;
+  }
+
+  /* Square accent tile that hosts a single Font Awesome icon.
+   * Default = blue; the colored modifiers swap the background+color set. */
+  .icon-box {
+    @apply inline-flex items-center justify-center text-accent;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(0, 113, 227, 0.1);
+    font-size: 1.375rem;
+    margin-bottom: 20px;
+  }
+
+  /* Explicit blue (same as default - used when allowlist value is "blue"). */
+  .icon-box.blue {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+
+  /* Green tone (success / "Live" status icon boxes). */
+  .icon-box.green {
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+  }
+
+  /* Red tone (danger / "Client" status icon boxes). */
+  .icon-box.red {
+    background: rgba(255, 55, 95, 0.12);
+    color: #ff375f;
+  }
+
+  /* Purple tone (used by some feature blocks + archive icons). */
+  .icon-box.purple {
+    background: rgba(175, 82, 222, 0.12);
+    color: #af52de;
+  }
+
+  /* Orange tone. */
+  .icon-box.orange {
+    background: rgba(255, 149, 0, 0.1);
+    color: #c93400;
+  }
+
+  /* Compact .icon-box variant used inside meta cards. */
+  .icon-box.sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    margin-bottom: 18px;
+  }
+
+  /* Container for a checklist used inside skill / feature-block cards. */
+  .feature-list {
+    @apply flex flex-col gap-[10px] mt-[18px];
+  }
+
+  /* Each row: aligns the check icon with the first line of text. */
+  .feature-list li {
+    @apply flex items-start gap-[10px] font-medium text-ink;
+    line-height: 1.5;
+  }
+
+  /* The check glyph itself (small accent-colored circle). */
+  .feature-list .check {
+    @apply text-accent;
+    font-size: 0.8125rem;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Rounded pill primitive used for status badges, taxonomy tags,
+   * contact form notices, and other small labels. The color tone is
+   * supplied by a `.pill-<color>` modifier. */
+  .pill {
+    @apply inline-flex items-center gap-[6px] font-semibold;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+  }
+
+  /* Blue tone - the default tag color and the "In progress" status. */
+  .pill-blue {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+
+  /* Green tone - "Live" status, contact form success banner, availability badge. */
+  .pill-green {
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+  }
+
+  /* Red tone - "Client" status, error banners. */
+  .pill-red {
+    background: rgba(255, 55, 95, 0.1);
+    color: #ff375f;
+  }
+
+  /* Neutral gray tone - fallback tag color + "Archived" status. */
+  .pill-gray {
+    background: rgba(0, 0, 0, 0.06);
+    color: #6e6e73;
+  }
+
+  /* Purple tone (term-level pill option for editors). */
+  .pill-purple {
+    background: rgba(175, 82, 222, 0.12);
+    color: #af52de;
+  }
+
+  /* Small dot rendered inside every pill (preceding the label). */
+  .pill-dot {
+    font-size: 0.5rem;
+  }
+
+  /* Bottom margin applied when a pill sits above a card heading. */
+  .pill.card-pill {
+    margin-bottom: 12px;
+  }
+
+  /* Decorative placeholder used by work-grid cards when a post has no
+   * featured image. Same dimensions as .work-image. */
+  .work-image-placeholder {
+    background: linear-gradient(135deg, #eef2f7 0%, #d8e3f0 100%);
+  }
+
+  /* "Empty state" card variant shown by template-parts/content-none.php
+   * when a loop yields zero results. Centers the message + CTA button. */
+  .empty-state {
+    text-align: center;
+    padding: 48px 32px;
+  }
+
+  /* Headline used at the top of plain page content (page.php). */
+  .page-headline {
+    font-size: clamp(28px, 4vw, 44px);
+  }
+
+  /* Inline "refine search" form rendered in template-parts/search-hero.php. */
+  .header-search-inline {
+    margin-top: 28px;
+    max-width: 720px;
+  }
+
+  /* Search submit button inside the refine form. */
+  .btn-search {
+    padding: 8px 18px;
+    font-size: 0.8125rem;
+  }
+
+  /* Arrow glyph paired with the search submit label. */
+  .btn-search-icon {
+    font-size: 0.6875rem;
+  }
+
+  /* FAQ section headline (template-parts/contact/faq.php). */
+  .headline.h-faq {
+    font-size: clamp(22px, 3.5vw, 28px);
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+
+  /* Contact form card headline. */
+  .headline.h-form-card {
+    font-size: clamp(20px, 3vw, 24px);
+    margin-bottom: 24px;
+  }
+
+  /* Inline notice inserted by assets/js/contact-form.js after a submission. */
+  .contact-notice {
+    margin-bottom: 18px;
+  }
+
+  /* Layout helper for the "Previous" / "Next" eyebrow line on the
+   * prev/next cards beneath single posts. */
+  .next-meta-inline {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Strips card-level heading margin so the title sits tight. */
+  .next-card-title {
+    margin: 0;
+  }
+
+  /* Header CTA padding scale ("Get in touch" button).
+   * `flex-shrink: 0` so the CTA holds its intrinsic width inside the
+   * header flex row - preserves spacing against the search field's Cmd+K
+   * badge during browser resize. */
+  .btn-compact {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  /* Arrow paired with .btn-compact. */
+  .btn-compact-icon {
+    font-size: 0.75rem;
+  }
+
+  /* Dark "Source on GitHub" button used on single-project hero. */
+  .btn-dark {
+    @apply inline-flex items-center gap-2 font-semibold;
+    padding: 14px 26px;
+    border-radius: 100px;
+    background: #1d1d1f;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+  }
+  .btn-dark:hover {
+    background: #2a2a2c;
+  }
+
+  /* Excerpt block immediately under the single-project hero title. */
+  .hero-excerpt {
+    font-size: 1.1875rem;
+    max-width: 720px;
+    margin-top: 20px;
+  }
+
+  /* Reading-optimised typography for the project overview column. */
+  .prose-readable {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  /* Primary accent button - header CTA, hero "View live" button, form submit.
+   * `white-space: nowrap` keeps the label on a single line during
+   * viewport resize so labels like "Get in touch" never break across two rows. */
+  .btn-blue {
+    @apply inline-flex items-center gap-2 bg-accent text-white font-semibold shadow-btn-blue;
+    padding: 14px 26px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  .btn-blue:hover {
+    @apply bg-accent-dk shadow-btn-blue-h;
+    transform: translateY(-1px);
+  }
+  /* Disabled state used by the contact form while a submission is in flight. */
+  .btn-blue:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* White "primary" button on the dark CTA gradient (home / skills / stats). */
+  .btn-white {
+    @apply inline-flex items-center gap-2 bg-white text-ink font-semibold shadow-btn-white;
+    padding: 14px 26px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .btn-white:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Outline white button used as the CTA "secondary" action. */
+  .btn-outline-white {
+    @apply inline-flex items-center gap-2 text-white font-semibold;
+    padding: 14px 26px;
+    border-radius: 100px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #fff;
+  }
+
+  /* Ghost link with no background - "View project" link under work cards. */
+  .btn-ghost {
+    @apply inline-flex items-center gap-[6px] text-accent font-semibold;
+    font-size: 0.9375rem;
+    transition: gap 0.2s ease;
+  }
+  .btn-ghost:hover {
+    @apply gap-[10px];
+  }
+
+  /* "Back to projects" pill at the top of single project pages. */
+  .btn-back {
+    @apply inline-flex items-center gap-2 text-muted font-semibold;
+    font-size: 0.875rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.04);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-back:hover {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+
+  /* Sticky header bar (header.php). Uses a translucent background and a
+   * backdrop blur so content beneath shows through softly. Falls back to
+   * a near-opaque background when backdrop-filter is unsupported. */
+  .site-header {
+    @apply sticky top-0 z-header border-b border-subtle;
+    background: rgba(255, 255, 255, 0.96);
+  }
+  @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+    .site-header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+  }
+
+  /* Flex row layout inside the header (left chunk + nav + CTA). */
+  .site-header-bar {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  /* Site brand mark (links to home). */
+  .brand {
+    @apply font-extrabold text-ink;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* Brand mark + small icon, left-aligned inside the header bar.
+   * `flex-shrink: 0` keeps brand at intrinsic width so siblings absorb
+   * resize shrinkage instead. */
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  /* Small code-tag icon next to the brand on the home page. */
+  .header-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0071e3;
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  /* Base navigation pill used by both the canonical fallback nav and any
+   * user-assigned wp_nav_menu items (via the nav_menu_link_attributes filter). */
+  .nav-pill {
+    @apply text-ink font-medium;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    background: rgba(0, 0, 0, 0.06);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Active and hover state share the same look so the current page reads
+   * clearly without an extra "you are here" indicator. */
+  .nav-pill:hover,
+  .nav-pill.is-active,
+  .current-menu-item > .nav-pill {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+
+  /* Inline search form in the header. Doubles as a command-palette trigger
+   * via the data-palette-trigger attribute. */
+  .header-search {
+    @apply flex items-center gap-[10px];
+    flex: 0 1 320px;
+    /* `min-width` floor keeps the field from shrinking below the room
+     * needed for icon + placeholder + Cmd+K badge. Without it the kbd badge
+     * (flex-shrink: 0) overflows the container's right edge during
+     * resize and visually collides with the adjacent CTA. */
+    min-width: 220px;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 8px 14px;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+    cursor: text;
+  }
+  /* Lifts the search field visually on focus. */
+  .header-search:focus-within {
+    @apply bg-surface-card;
+    border-color: rgba(0, 113, 227, 0.5);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+  }
+
+  /* Magnifying-glass icon inside the header search. */
+  .header-search-icon {
+    @apply text-muted;
+    font-size: 0.8125rem;
+  }
+
+  /* Underlying text input - stripped of its native chrome. */
+  .header-search input {
+    @apply flex-1 text-ink bg-transparent;
+    border: 0;
+    outline: none;
+    min-width: 0;
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  /* Placeholder color matches the muted token. */
+  .header-search input::placeholder {
+    color: #6e6e73;
+  }
+
+  /* "Cmd+K" keyboard hint pill at the end of the search input. */
+  .header-search-kbd {
+    @apply inline-flex items-center font-mono font-semibold text-muted;
+    gap: 1px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom-width: 2px;
+    font-size: 0.6875rem;
+    flex-shrink: 0;
+  }
+
+  /* Mobile collapsed search icon button (replaces the full search field
+   * below the .header-search media-query breakpoint). */
+  .header-search-toggle {
+    @apply hidden items-center justify-center text-ink;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .header-search-toggle:hover {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+
+  /* Hamburger button visible only on mobile (toggled by media query). */
+  .menu-toggle {
+    @apply hidden items-center justify-center text-ink;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .menu-toggle:hover {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+  /* Pressed state when the mobile panel is open. */
+  .menu-toggle[aria-expanded="true"] {
+    background: rgba(0, 113, 227, 0.12);
+    color: #0071e3;
+  }
+
+  /* Slide-down nav panel below the header. Hidden by default;
+   * assets/js/navigation.js adds .is-open on toggle.
+   * `overflow-x: hidden` is a safety net so any descendant that picks
+   * up a horizontal layout (e.g. a fallback nav with `flex` row utility
+   * classes) cannot push the viewport sideways. */
+  .mobile-nav-panel {
+    @apply hidden flex-col bg-surface-card border-b border-subtle;
+    padding: 16px 24px 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    overflow-x: hidden;
+  }
+  .mobile-nav-panel.is-open {
+    display: flex;
+    animation: panel-down 200ms ease-out both;
+  }
+
+  /* Force any `<nav>` wrapper inside the mobile panel to stack its
+   * direct children vertically. Defends against fallback markup that
+   * was authored for the horizontal desktop strip. */
+  .mobile-nav-panel nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Strip nav-menu defaults inside the mobile panel. */
+  .mobile-nav-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mobile-nav-panel li {
+    display: block;
+  }
+
+  /* Larger tap targets for nav pills inside the mobile panel. */
+  .mobile-nav-panel .nav-pill {
+    display: block;
+    width: 100%;
+    font-size: 1rem;
+    padding: 14px 18px;
+    border-radius: 14px;
+    text-align: left;
+  }
+
+  /* Centered home hero (template-parts/home/hero.php). */
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 24px;
+    text-align: center;
+  }
+
+  /* Lead paragraph variant scoped to the home hero (overrides the global
+   * .lead width below). */
+  .hero p.lead {
+    @apply mx-auto text-muted;
+    max-width: 480px;
+    margin-top: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Generic "lead" card used as a styled paragraph wrapper across heroes. */
+  .lead {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.06),
+      0 8px 24px rgba(0, 0, 0, 0.04);
+    border-radius: 18px;
+    padding: 22px 28px;
+  }
+
+  /* Earlier stats grid layout (kept for back-compat); the active stats
+   * page uses .bento instead. */
+  .stats-grid {
+    @apply grid gap-4 mt-12;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Legacy individual stat card. */
+  .stat-card {
+    @apply bg-surface-card rounded-card shadow-bento-sm border border-subtle text-left;
+    padding: 24px;
+  }
+
+  /* Big numeral inside a legacy stat card. */
+  .stat-num {
+    @apply font-extrabold text-ink;
+    font-size: clamp(28px, 4vw, 36px);
+    letter-spacing: -0.02em;
+  }
+
+  /* Caption beneath a legacy stat number. */
+  .stat-label {
+    @apply font-semibold text-muted mt-1;
+    font-size: 0.8125rem;
+  }
+
+  /* Responsive grid used for the four skill cards on the home page. */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  /* Strict 2x2 grid used for the single-project feature blocks. */
+  .features-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Project Details bento - Tech Stack + Project Info side-by-side. */
+  .details-bento {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .details-card-heading {
+    @apply font-extrabold text-ink;
+    font-size: 1.125rem;
+    margin-bottom: 16px;
+  }
+
+  .tech-list {
+    @apply flex flex-col;
+    gap: 12px;
+  }
+
+  .tech-row {
+    @apply flex items-center;
+    gap: 10px;
+  }
+
+  .tech-icon {
+    @apply inline-flex items-center justify-center text-accent;
+    width: 24px;
+    font-size: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  .tech-icon.blue { color: #0071e3; }
+  .tech-icon.green { color: #166f3a; }
+  .tech-icon.red { color: #ff375f; }
+  .tech-icon.purple { color: #af52de; }
+  .tech-icon.orange { color: #c93400; }
+
+  .tech-name {
+    @apply font-semibold text-ink;
+    font-size: 0.875rem;
+  }
+
+  .tech-label {
+    @apply text-muted ml-auto;
+    font-size: 0.75rem;
+  }
+
+  .info-fields {
+    @apply flex flex-col;
+    gap: 16px;
+  }
+
+  .info-field-label {
+    @apply font-bold uppercase text-muted;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .info-field-value {
+    @apply font-semibold text-ink;
+    font-size: 0.875rem;
+  }
+
+  /* Key Features grid. Column count varies by card count so 2 cards stretch
+   * full container width (no orphaned third column). */
+  .key-features-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .key-features-grid.kf-1 {
+    grid-template-columns: 1fr;
+  }
+
+  .key-features-grid.kf-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .key-features-grid.kf-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kf-card {
+    padding: 24px;
+  }
+
+  .kf-title {
+    @apply font-extrabold text-ink;
+    font-size: 0.9375rem;
+    margin-bottom: 6px;
+  }
+
+  .kf-desc {
+    @apply text-muted;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* Responsive auto-fit grid used by the home work section, the
+   * Projects Index page, and every archive view. */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  /* Featured image inside a work-grid card. Height is locked so cards
+   * line up even when the underlying image aspect ratios differ. */
+  .work-image {
+    @apply w-full block object-cover;
+    height: 180px;
+  }
+
+  /* Padding for the body region of a work-grid card (under the image). */
+  .work-body {
+    padding: 20px 22px 24px;
+  }
+
+  /* Row of tag pills underneath a card's excerpt. */
+  .tag-row {
+    @apply flex flex-wrap gap-3;
+    margin: 14px 0 16px;
+  }
+
+  /* Dark gradient "Start a project" CTA card. Decorative circles are
+   * positioned via ::before and ::after below. */
+  .cta-purchase {
+    @apply relative overflow-hidden text-center text-white shadow-bento-md;
+    background: linear-gradient(135deg, #0071e3 0%, #0058c5 100%);
+    border-radius: 24px;
+    padding: 64px 48px;
+  }
+
+  /* Shared base for the two decorative circles. */
+  .cta-purchase::before,
+  .cta-purchase::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  /* Large circle in the top-right corner. */
+  .cta-purchase::before {
+    width: 280px;
+    height: 280px;
+    top: -120px;
+    right: -80px;
+  }
+  /* Smaller circle in the bottom-left corner. */
+  .cta-purchase::after {
+    width: 200px;
+    height: 200px;
+    bottom: -100px;
+    left: -60px;
+  }
+  /* Wrapper that floats content above the decorative circles. */
+  .cta-purchase .inner {
+    position: relative;
+    z-index: 1;
+  }
+  /* Headline inside the CTA. */
+  .cta-purchase h2 {
+    @apply text-white font-extrabold leading-tight;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: -0.02em;
+  }
+  /* Body copy inside the CTA. */
+  .cta-purchase p {
+    @apply mx-auto mt-5;
+    max-width: 560px;
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.55;
+  }
+  /* Button row beneath the CTA copy. */
+  .cta-actions {
+    @apply mt-8 flex justify-center flex-wrap gap-3;
+  }
+
+  /* Dark-mode footer panel (footer.php). */
+  .site-footer {
+    background: #1d1d1f;
+    color: #f5f5f7;
+    padding: 64px 0 24px;
+  }
+
+  /* Three-column grid: brand, navigation, social. */
+  .site-footer-grid {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  /* Footer brand mark wordmark. */
+  .footer-brand {
+    color: #fff;
+    font-size: 1.125rem;
+  }
+
+  /* Optional brand description paragraph below the wordmark. */
+  .footer-brand-desc {
+    color: #86868b;
+    font-size: 0.875rem;
+    margin-top: 10px;
+    max-width: 320px;
+  }
+
+  /* Column headings inside the footer ("Navigate", "Elsewhere"). */
+  .site-footer h5 {
+    @apply font-bold uppercase mb-4;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #9a9a9e;
+  }
+
+  /* Footer link color. */
+  .site-footer a {
+    @apply font-medium;
+    color: #f5f5f7;
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
+  }
+  .site-footer a:hover {
+    color: #4ea3ff;
+  }
+
+  /* Footer nav column - vertical link list. */
+  .footer-links {
+    @apply flex flex-col gap-[10px];
+  }
+  .footer-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links li {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Horizontal row of social-icon buttons inside the footer. */
+  .footer-social {
+    @apply flex gap-[14px];
+  }
+  .footer-social a {
+    @apply inline-flex items-center justify-center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.9375rem;
+  }
+  .footer-social a:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Copyright line at the very bottom of the footer. */
+  .footer-bar {
+    @apply text-center mt-12 pt-5;
+    border-top: 1px solid #3a3a3c;
+    font-size: 0.8125rem;
+    color: #86868b;
+  }
+
+  /* Numeric pagination wrapper rendered by freshfolio_render_pagination(). */
+  .pagination {
+    @apply flex justify-center items-center flex-wrap gap-2 mt-12;
+  }
+
+  /* Round pill button used for each page number + the prev/next arrows. */
+  .page-btn {
+    @apply inline-flex items-center justify-center bg-surface-card text-ink font-semibold border border-subtle shadow-bento-sm;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .page-btn:hover {
+    background: rgba(0, 113, 227, 0.08);
+    color: #0071e3;
+    transform: translateY(-1px);
+  }
+  /* Current page highlight. */
+  .page-btn.is-active {
+    @apply bg-accent text-white shadow-btn-blue;
+    border-color: #0071e3;
+    pointer-events: none;
+  }
+  /* Disabled prev/next when on the first / last page. */
+  .page-btn[aria-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Arrow tone for prev/next buttons. */
+  .page-arrow {
+    @apply text-muted;
+    font-size: 0.75rem;
+  }
+
+  /* Ellipsis between non-contiguous page numbers. */
+  .page-ellipsis {
+    @apply text-muted font-semibold select-none;
+    padding: 0 4px;
+    font-size: 0.875rem;
+  }
+
+  /* Breadcrumb nav wrapper (inc/render/breadcrumbs.php). */
+  .breadcrumbs {
+    @apply flex items-center flex-wrap gap-2 text-muted mb-3;
+    font-size: 0.8125rem;
+  }
+  .breadcrumbs a {
+    @apply text-muted;
+    transition: color 0.2s ease;
+  }
+  .breadcrumbs a:hover {
+    color: #0071e3;
+  }
+  /* "/" separators between crumbs. */
+  .breadcrumbs .sep {
+    opacity: 0.5;
+  }
+  /* Current-page crumb (last item, not a link). */
+  .breadcrumbs .current {
+    @apply text-ink font-semibold;
+  }
+
+  /* Top region of every archive view (above the work grid). */
+  .archive-hero {
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+
+  /* The archive hero card itself: icon | content | count. */
+  .archive-card {
+    @apply bg-surface-card border border-subtle shadow-bento-sm items-center;
+    border-radius: 24px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 24px;
+  }
+
+  /* Default blue icon tile (generic archive hero). */
+  .archive-icon {
+    @apply inline-flex items-center justify-center text-accent;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(0, 113, 227, 0.1);
+    font-size: 1.625rem;
+  }
+  /* Green icon tile used by the tag archive hero. */
+  .archive-icon.green {
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+  }
+  /* Purple icon tile used by the search-results hero. */
+  .archive-icon.purple {
+    background: rgba(175, 82, 222, 0.12);
+    color: #af52de;
+  }
+
+  /* Eyebrow above the archive title (e.g. "Category", "Tag"). */
+  .archive-meta {
+    @apply font-bold uppercase text-muted;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* H1 of the archive hero. */
+  .archive-title {
+    @apply text-ink font-extrabold;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-top: 4px;
+  }
+
+  /* Prepends a "#" to the title on tag archives. */
+  .archive-title.is-tag::before {
+    content: "#";
+    color: #6e6e73;
+    margin-right: 4px;
+  }
+  /* Monospace family for tag archive titles. */
+  .archive-title.is-tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* Echoed query string highlight on the search hero ("Results for X"). */
+  .archive-title .query {
+    @apply text-accent font-mono;
+  }
+
+  /* Optional description paragraph beneath the archive title. */
+  .archive-desc {
+    @apply text-muted mt-[10px];
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    max-width: 600px;
+  }
+
+  /* Right-side count card (e.g. "3 Projects"). */
+  .archive-count {
+    @apply bg-surface text-center;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 16px;
+    padding: 16px 22px;
+    min-width: 110px;
+  }
+  /* Big number inside the count card. */
+  .archive-count .num {
+    @apply font-extrabold text-accent;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  /* Green tone (tag archive). */
+  .archive-count.green .num {
+    color: #166f3a;
+  }
+  /* Purple tone (search hero). */
+  .archive-count.purple .num {
+    color: #af52de;
+  }
+  /* Caption below the number (e.g. "Projects"). */
+  .archive-count .lbl {
+    @apply font-bold uppercase text-muted mt-[6px];
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* "Showing X-Y of N posts" line below the archive work grid. */
+  .results-meta {
+    @apply text-center text-muted mt-6;
+    font-size: 0.8125rem;
+  }
+  .results-meta strong {
+    @apply text-ink font-bold;
+  }
+
+  /* Row of "related tags" below the tag-archive hero. */
+  .related-tags {
+    @apply mt-7 flex flex-wrap gap-2 items-center;
+  }
+  /* Eyebrow label that introduces the related-tags row. */
+  .related-tags .lbl {
+    @apply font-bold uppercase text-muted mr-1;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Search-hit highlight (used by post-content + excerpt mark-ups). */
+  mark.hit {
+    background: rgba(255, 213, 0, 0.35);
+    color: #1d1d1f;
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Full-viewport dim/blur backdrop. Hidden by default; opened by
+   * assets/js/search-palette.js adding .is-open. */
+  .search-palette {
+    @apply fixed inset-0 z-palette hidden items-start justify-center;
+    background: rgba(20, 20, 24, 0.55);
+    padding-top: 12vh;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .search-palette.is-open {
+    display: flex;
+  }
+
+  /* The floating dialog inside the backdrop. */
+  .search-palette-dialog {
+    @apply w-full bg-surface-card shadow-bento-md border border-subtle overflow-hidden;
+    max-width: 640px;
+    border-radius: 20px;
+    animation: palette-in 200ms ease-out both;
+  }
+
+  /* Top row of the dialog (icon + input + ESC kbd hint). */
+  .search-palette-input-row {
+    @apply flex items-center gap-3 border-b border-subtle;
+    padding: 18px 22px;
+  }
+  /* Magnifying-glass icon inside the palette input row. */
+  .search-palette-input-row i {
+    @apply text-muted;
+  }
+  /* Underlying input element. */
+  .search-palette-input-row input {
+    @apply flex-1 text-ink bg-transparent;
+    border: 0;
+    outline: none;
+    font: inherit;
+    font-size: 1rem;
+  }
+  .search-palette-input-row input::placeholder {
+    color: #6e6e73;
+  }
+  /* "ESC" keyboard hint pill at the end of the input row. */
+  .search-palette-input-row .esc {
+    @apply inline-flex items-center font-mono font-semibold text-muted;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom-width: 2px;
+    font-size: 0.6875rem;
+  }
+
+  /* Scrolling list of result rows below the input. */
+  .search-palette-results {
+    @apply max-h-[60vh] overflow-y-auto;
+    padding: 8px;
+  }
+
+  /* Each result row (anchor element). */
+  .search-palette-item {
+    @apply flex items-center gap-3 cursor-pointer;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  /* Highlight current row on hover and when aria-selected is set by JS. */
+  .search-palette-item:hover,
+  .search-palette-item[aria-selected="true"] {
+    background: rgba(0, 113, 227, 0.08);
+  }
+  /* Title inside a result row. */
+  .search-palette-item .ttl {
+    @apply font-semibold text-ink;
+    font-size: 0.875rem;
+  }
+  /* Excerpt + date helper text inside a result row. */
+  .search-palette-item .meta {
+    @apply text-muted;
+    font-size: 0.8125rem;
+  }
+
+  /* Status text shown when the result list is empty or loading. */
+  .search-palette-empty {
+    @apply text-center text-muted;
+    padding: 32px;
+    font-size: 0.875rem;
+  }
+
+  /* Mobile: fill viewport, drop corner radius, drop top padding. */
+  @media (max-width: 640px) {
+    .search-palette {
+      padding-top: 0;
+    }
+    .search-palette-dialog {
+      max-width: 100%;
+      min-height: 100dvh;
+      border-radius: 0;
+    }
+    .search-palette-results {
+      max-height: calc(100dvh - 70px);
+    }
+  }
+
+  /* Top of the contact page (eyebrow + headline + lead). */
+  .contact-hero {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    text-align: center;
+  }
+  /* Lead paragraph variant scoped to the contact hero. */
+  .contact-hero .lead {
+    @apply mx-auto text-muted;
+    max-width: 580px;
+    margin-top: 18px;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  /* Green availability badge above the contact hero. */
+  .availability {
+    @apply inline-flex items-center gap-2 font-semibold;
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+    font-size: 0.8125rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  /* Live "online" dot inside the availability badge. */
+  .availability .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34c759;
+    box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.18);
+  }
+  /* Pulsing animation on the dot - disabled when users prefer reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .availability .dot {
+      animation: pulse-avail 2s ease-in-out infinite;
+    }
+  }
+
+  /* Two-column contact layout: form left, info sidebar right. */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+  /* Full-width variant when the sidebar layout is disabled. */
+  .contact-layout--full {
+    grid-template-columns: 1fr;
+  }
+
+  /* Padding inside the form card. */
+  .form-card {
+    padding: 36px;
+  }
+
+  /* Side-by-side form fields (Name + Email, Company + Project type). */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* Single form field wrapper (label + input + hint). */
+  .form-field {
+    @apply flex flex-col gap-2 mb-[18px];
+  }
+
+  /* Form field label (with optional required/optional badges). */
+  .form-field label {
+    @apply flex items-center justify-between gap-2 font-bold text-ink;
+    font-size: 0.8125rem;
+  }
+  /* Red asterisk for required-field labels. */
+  .form-field label .required {
+    @apply text-danger font-bold;
+    font-size: 0.8125rem;
+  }
+  /* Faded "optional" tag for non-required fields. */
+  .form-field label .optional {
+    @apply text-muted font-medium;
+    font-size: 0.75rem;
+    text-transform: lowercase;
+  }
+
+  /* Shared input chrome for text, select, and textarea fields. */
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    @apply w-full bg-surface text-ink;
+    padding: 13px 14px;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  /* Placeholder color. */
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: #6e6e73;
+  }
+  /* Focused state - accent border + soft halo. */
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    @apply bg-surface-card;
+    border-color: rgba(0, 113, 227, 0.6);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+  }
+  /* Minimum height for the message textarea. */
+  .form-field textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  /* Helper text shown below a field. */
+  .form-field .hint {
+    @apply text-muted;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  /* Budget-range radio group (auto-fit pill row). */
+  .form-budget {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+  }
+  /* Visually hide the underlying radio inputs. */
+  .form-budget input {
+    display: none;
+  }
+  /* Pill labels act as the clickable surface for each radio. */
+  .form-budget label {
+    @apply flex items-center justify-center cursor-pointer font-semibold text-ink text-center bg-surface;
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 12px;
+    font-size: 0.8125rem;
+    transition: all 0.2s ease;
+  }
+  .form-budget label:hover {
+    border-color: rgba(0, 113, 227, 0.4);
+    color: #0071e3;
+  }
+  /* Selected state mirror - the checked radio drives the label. */
+  .form-budget input:checked + label {
+    background: rgba(0, 113, 227, 0.1);
+    border-color: #0071e3;
+    color: #0071e3;
+  }
+
+  /* Consent checkbox row above the submit. */
+  .form-consent {
+    @apply flex items-start gap-3 mt-2 mb-[22px];
+  }
+  /* Larger checkbox tap target with the accent color applied natively. */
+  .form-consent input[type="checkbox"] {
+    margin-top: 4px;
+    accent-color: #0071e3;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  /* Consent copy. */
+  .form-consent label {
+    @apply text-muted;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    margin-top: 3px;
+  }
+  .form-consent label a {
+    @apply text-accent font-semibold;
+  }
+
+  /* Submit row at the bottom of the form (button + reply-time chip). */
+  .form-footer {
+    @apply flex items-center justify-between gap-4 flex-wrap;
+  }
+  .form-footer .meta {
+    @apply text-muted;
+    font-size: 0.75rem;
+  }
+  /* Shield icon in the reply-time chip. */
+  .form-footer .meta i {
+    @apply text-success mr-1;
+  }
+
+  /* Off-screen honeypot input used for spam detection. */
+  .honeypot {
+    position: absolute !important;
+    left: -10000px !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Top padding for the contact body section. */
+  .contact-body {
+    padding-top: 24px;
+  }
+
+  /* Mobile-first contact grid; the @media block below upgrades it to
+   * two columns at >= 960px. */
+  .contact-grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 960px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      align-items: start;
+    }
+  }
+
+  /* Vertical stack of info cards (template-parts/contact/info-stack.php). */
+  .info-stack {
+    @apply flex flex-col gap-[18px];
+  }
+
+  /* Single info card (icon + title + body). */
+  .info-card {
+    @apply bg-surface-card border border-subtle shadow-bento-sm flex gap-4 items-start;
+    padding: 24px;
+    border-radius: 20px;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .info-card:hover {
+    @apply shadow-bento-md;
+    transform: translateY(-2px);
+  }
+
+  /* Icon tile inside an info card. Default = blue; color modifiers below. */
+  .info-icon {
+    @apply inline-flex items-center justify-center text-accent flex-shrink-0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(0, 113, 227, 0.1);
+    font-size: 1.125rem;
+  }
+  .info-icon.green {
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+  }
+  .info-icon.purple {
+    background: rgba(175, 82, 222, 0.12);
+    color: #af52de;
+  }
+
+  /* Info card title. */
+  .info-card .ttl {
+    @apply font-bold text-ink mb-1;
+    font-size: 0.9375rem;
+  }
+  /* Info card body copy. */
+  .info-card .body {
+    @apply text-muted;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  /* Inline link inside an info card. */
+  .info-card a {
+    @apply text-accent font-semibold;
+  }
+
+  /* Row of social icon buttons inside the Elsewhere info card. */
+  .social-row {
+    @apply flex gap-[10px] mt-[6px];
+  }
+  .social-row a {
+    @apply inline-flex items-center justify-center text-ink bg-surface;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .social-row a:hover {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+    transform: translateY(-1px);
+  }
+
+  /* Two-column grid of FAQ cards. */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  /* Each FAQ card. */
+  .faq-item {
+    @apply bg-surface-card border border-subtle shadow-bento-sm;
+    padding: 24px 26px;
+    border-radius: 20px;
+  }
+  /* Question line (icon + text). */
+  .faq-item .q {
+    @apply flex items-center gap-[10px] font-bold text-ink mb-2;
+    font-size: 1rem;
+  }
+  /* Question-mark icon inside .faq-item .q. */
+  .faq-item .q i {
+    @apply text-accent;
+    font-size: 0.75rem;
+  }
+  /* Answer paragraph. */
+  .faq-item .a {
+    @apply text-muted;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  /* Hero region at the top of a single project (template-parts/content-single.php). */
+  .hero-project {
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+
+  /* Inline row of Year / Role / Type / Status meta items. */
+  .meta-row {
+    @apply flex flex-wrap gap-7 items-center mt-7;
+  }
+  /* Single meta column (label + value). */
+  .meta-item {
+    @apply flex flex-col;
+  }
+  /* Uppercase eyebrow label. */
+  .meta-label {
+    @apply font-bold uppercase text-muted;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+  /* The value text below the label. */
+  .meta-value {
+    @apply font-semibold text-ink mt-1;
+    font-size: 0.9375rem;
+  }
+
+  /* Status pill sits inside .meta-item as the value-row sibling of
+   * .meta-label, replacing .meta-value. Without this nudge it visually
+   * touches the uppercase label above it. */
+  .meta-item .pill {
+    margin-top: 4px;
+  }
+
+  /* Button row beneath the project meta (View live, GitHub). */
+  .hero-actions {
+    @apply mt-8 flex flex-wrap gap-3;
+  }
+
+  /* Inline date + categories + tags row used by single posts. */
+  .post-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+    font-size: 0.875rem;
+    color: #6e6e73;
+  }
+  /* Each meta chunk (icon + value). */
+  .post-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  /* Accent-colored icon inside a meta chunk. */
+  .post-meta-item i {
+    color: #0071e3;
+    font-size: 0.8125rem;
+  }
+  /* Inline link inside the meta row (category / tag). */
+  .post-meta-item a {
+    color: #6e6e73;
+    transition: color 0.2s ease;
+  }
+  .post-meta-item a:hover {
+    color: #0071e3;
+  }
+
+  /* Full-width hero image displayed below the single-project hero block. */
+  .hero-image {
+    @apply w-full block;
+    height: auto;
+  }
+
+  /* Two-column layout used by the project overview section.
+   *
+   * Heading sits in row 1 of the left column; body sits in row 2 of the
+   * right column so the description starts visually below the heading
+   * rather than sharing its top baseline. The <=900px override below
+   * collapses to one column and resets the explicit placements. */
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+  }
+  .twocol > :first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .twocol > .prose-readable {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* Soft gradient quote card (currently unused by stock templates but
+   * available to child themes). */
+  .quote-card {
+    @apply text-center border border-subtle shadow-bento-sm;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+    border-radius: 24px;
+    padding: 48px;
+  }
+  /* The blockquote element inside the card. */
+  .quote-card blockquote {
+    @apply font-semibold text-ink mx-auto;
+    font-size: clamp(20px, 2.4vw, 26px);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    max-width: 640px;
+  }
+  /* Attribution line beneath the quote. */
+  .quote-card .attribution {
+    @apply text-muted font-semibold mt-[22px];
+    font-size: 0.875rem;
+  }
+
+  /* Auto-fit grid of thumbnail tiles below the screenshots section title. */
+  .gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+  }
+
+  /* Each thumbnail (rendered as a <button> when lightbox enabled,
+   * <a> otherwise). The standalone-block rules below the components layer
+   * paint the actual visual chrome. */
+  .gallery-thumb {
+    @apply flex flex-col m-0;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .gallery-thumb:hover {
+    @apply shadow-bento-md;
+    transform: translateY(-2px);
+  }
+  .gallery-thumb img {
+    @apply w-full block object-cover;
+    aspect-ratio: 1 / 1;
+  }
+  /* Optional caption beneath a thumb (currently unused in default templates). */
+  .gallery-thumb figcaption {
+    @apply text-center font-semibold text-muted overflow-hidden;
+    padding: 10px 12px;
+    font-size: 0.75rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* Two-column grid: previous on the left, next on the right. */
+  .prevnext-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  /* Card chrome used by either side. */
+  .next-card {
+    @apply bg-surface-card border border-subtle shadow-bento-sm items-center justify-between;
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    gap: 24px;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .next-card:hover {
+    @apply shadow-bento-md;
+    transform: translateY(-2px);
+  }
+  /* "Previous" / "Next" eyebrow label inside the prev/next cards. */
+  .next-meta {
+    @apply font-bold uppercase text-muted;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Horizontal scrollable row of "All / Foo / Bar" filter pills. */
+  .filter-bar {
+    @apply mt-7 flex flex-wrap gap-2 justify-center;
+  }
+  /* Each filter pill. */
+  .filter-pill {
+    @apply bg-surface-card text-ink font-semibold border border-subtle shadow-bento-sm;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .filter-pill:hover {
+    color: #0071e3;
+  }
+  /* Active filter - solid accent. */
+  .filter-pill.is-active {
+    @apply bg-accent text-white;
+    border-color: #0071e3;
+  }
+
+  /* Centered 404 card (404.php). */
+  .error-404-card {
+    @apply text-center mx-auto;
+    max-width: 560px;
+    padding: 56px 40px;
+  }
+  /* Giant "404" numerals. */
+  .error-404-card .code {
+    @apply font-extrabold text-accent leading-none;
+    font-size: clamp(80px, 12vw, 140px);
+    letter-spacing: -0.04em;
+  }
+  /* Heading below the 404 numerals. */
+  .error-404-card h1 {
+    @apply font-extrabold text-ink mt-4;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.02em;
+  }
+  /* Body copy beneath the heading. */
+  .error-404-card p {
+    @apply text-muted mt-4 mb-8;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  /* Eyebrow + headline + lead at the top of the Stats page. */
+  .stats-hero {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    text-align: center;
+  }
+  /* Lead paragraph variant scoped to the Stats hero. */
+  .stats-hero .lead {
+    @apply mx-auto text-muted;
+    max-width: 620px;
+    margin-top: 18px;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  /* Green "Live" eyebrow pill above the Stats hero. */
+  .live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  /* Pulsing dot inside the live-dot eyebrow. */
+  .live-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #34c759;
+    box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.2);
+  }
+
+  /* Stats body wrapper (removes the default bottom padding). */
+  .stats-body {
+    padding-bottom: 0;
+  }
+  /* Tight gap between the bento body and the contact CTA below it. */
+  .stats-body + #contact-cta.section-bento {
+    padding-top: 32px;
+  }
+
+  /* The 6-column bento grid that hosts the stats cards. */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: minmax(140px, auto);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  /* Total card occupies 3 cols x 2 rows in the top-left. */
+  .bento .b-total {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+  /* Per-stack cards take half the row. */
+  .bento .b-stat {
+    grid-column: span 3;
+  }
+  /* Distribution card sits on the second row, spans 4 cols x 2 rows. */
+  .bento .b-distrib {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+  /* Quick Facts card sits beside Distribution, 2 cols x 2 rows. */
+  .bento .b-facts {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  /* Meta cards take half the row each at the bottom. */
+  .bento .b-meta {
+    grid-column: span 3;
+  }
+
+  /* Collapse to 2 columns on narrow viewports - each card spans both columns. */
+  @media (max-width: 900px) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .bento .b-total,
+    .bento .b-stat,
+    .bento .b-distrib,
+    .bento .b-facts,
+    .bento .b-meta {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+  }
+
+  /* Card chrome reused by per-stack cards in the bento grid. */
+  .stat-card {
+    @apply bg-surface-card border border-subtle shadow-bento-sm;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card:hover {
+    @apply shadow-bento-md;
+    transform: translateY(-2px);
+  }
+
+  /* Top row of a stat card: icon tile + tag pill. */
+  .stat-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Icon tile inside a stat card. Color modifiers map to the stack slugs
+   * declared in inc/data/stats-stacks.php. */
+  .icon-tile {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
+  }
+  /* Frontend stack - JavaScript yellow. */
+  .icon-tile.js {
+    background: rgba(247, 223, 30, 0.18);
+    color: #b8a200;
+  }
+  /* Backend stack - PHP purple/blue. */
+  .icon-tile.php {
+    background: rgba(136, 146, 191, 0.18);
+    color: #4a5491;
+  }
+  /* Data stack - WP blue (uses brand accent as fallback). */
+  .icon-tile.wp {
+    background: rgba(0, 113, 227, 0.12);
+    color: #0071e3;
+  }
+  /* Tooling stack - pink. */
+  .icon-tile.des {
+    background: rgba(255, 45, 146, 0.12);
+    color: #ff2d92;
+  }
+
+  /* Small uppercase tag above each stat (e.g. "FE", "BE"). */
+  .stat-tag {
+    @apply text-muted;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* Big stack count numeral inside a stat card. */
+  .stat-num {
+    @apply text-ink;
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  /* Stack label beneath the count. */
+  .stat-name {
+    @apply text-ink;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  /* Optional subtitle beneath the stack label. */
+  .stat-sub {
+    @apply text-muted;
+    font-size: 0.8125rem;
+    margin-top: 2px;
+  }
+
+  /* Empty bar track that hosts a coloured fill. */
+  .bar-track {
+    height: 6px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  /* Generic fill (width supplied inline by the partial). */
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  /* Bar tones per stack slug - match the .icon-tile palette above. */
+  .bar-js {
+    background: linear-gradient(90deg, #f7df1e, #fde047);
+  }
+  .bar-php {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  }
+  .bar-wp {
+    background: linear-gradient(90deg, #0071e3, #38bdf8);
+  }
+  .bar-des {
+    background: linear-gradient(90deg, #ff2d92, #f472b6);
+  }
+
+  /* Big "Total projects" card with the dark gradient + giant numeral. */
+  .b-total {
+    background: linear-gradient(135deg, #0071e3 0%, #0058c5 100%);
+    color: #fff;
+    border-radius: 20px;
+    @apply shadow-bento-md;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Shared base for the decorative ::before / ::after circles
+   * (mirror of .cta-purchase). */
+  .b-total::before,
+  .b-total::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .b-total::before {
+    width: 280px;
+    height: 280px;
+    top: -120px;
+    right: -80px;
+  }
+  .b-total::after {
+    width: 200px;
+    height: 200px;
+    bottom: -100px;
+    left: -60px;
+  }
+  /* Wrapper that lifts content above the decorative circles. */
+  .b-total .inner {
+    position: relative;
+    z-index: 1;
+  }
+  /* Uppercase eyebrow inside the total card. */
+  .b-total .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  /* The giant numeral that shows the total project count. */
+  .b-total .big-num {
+    font-size: clamp(72px, 9vw, 112px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 12px 0 8px;
+    color: #fff;
+  }
+  /* Sub-text under the total ("Project counts across..."). */
+  .b-total .sub {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  /* Discipline-by-discipline breakdown row inside the total card. */
+  .b-total .breakdown {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  /* Each breakdown tile. */
+  .b-total .breakdown .item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  /* Big number per breakdown tile. */
+  .b-total .breakdown .num {
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  /* Label beneath each breakdown number. */
+  .b-total .breakdown .lbl {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Each distribution row (label + count + bar). */
+  .distrib-row {
+    margin-bottom: 18px;
+  }
+  .distrib-row:last-child {
+    margin-bottom: 0;
+  }
+  /* Top row of a distribution entry (name + count side-by-side). */
+  .distrib-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  /* Discipline name label. */
+  .distrib-name {
+    @apply text-ink;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  /* "N projects" count. */
+  .distrib-count {
+    @apply text-muted;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* Vertical list of fact rows. */
+  .facts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  /* Each fact row (label left, value right). */
+  .fact-row {
+    @apply border-b border-subtle;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+  }
+  /* Drop the divider on the last row. */
+  .fact-row:last-child {
+    border-bottom: 0;
+  }
+  /* Fact label (left column). */
+  .fact-label {
+    @apply text-muted;
+    font-size: 0.8125rem;
+  }
+  /* Fact value (right column). */
+  .fact-value {
+    @apply text-ink;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  /* Inner layout of each meta card (icon + number + label). */
+  .meta-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  /* Icon tile inside a meta card. Color tones below. */
+  .meta-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .meta-icon.blue {
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+  }
+  .meta-icon.green {
+    background: rgba(52, 199, 89, 0.12);
+    color: #166f3a;
+  }
+  .meta-icon.orange {
+    background: rgba(255, 149, 0, 0.12);
+    color: #b15c00;
+  }
+  .meta-icon.pink {
+    background: rgba(255, 45, 146, 0.12);
+    color: #ff2d92;
+  }
+  .meta-icon.purple {
+    background: rgba(175, 82, 222, 0.12);
+    color: #af52de;
+  }
+
+  /* Right-hand text column inside a meta card (number + label). */
+  .meta-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  /* Meta number (e.g. "12 yrs"). */
+  .meta-num {
+    @apply text-ink;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  /* Meta label below the number. */
+  .meta-lbl {
+    @apply text-muted;
+    font-size: 0.8125rem;
+  }
+
+  /* Section eyebrow used inside Distribution + Quick Facts cards. */
+  .card-title {
+    @apply text-muted;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  /* Orange tone (used for the most-active-stack pill). */
+  .pill-orange {
+    background: rgba(255, 149, 0, 0.12);
+    color: #b15c00;
+  }
+  /* Pink tone. */
+  .pill-pink {
+    background: rgba(255, 45, 146, 0.1);
+    color: #ff2d92;
+  }
+}
+
+/* =========================================================================
+ * 3. UTILITIES LAYER
+ * Single-purpose helpers that beat component-layer rules on specificity.
+ * ========================================================================= */
+
+@layer utilities {
+  /* Reusable backdrop-blur primitive matching the header chrome. */
+  .backdrop-bento {
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+
+/* =========================================================================
+ * 4. RESPONSIVE OVERRIDES (max-width: 900px)
+ * Collapses multi-column grids to single column, swaps the desktop header
+ * search for the icon-only toggle, and simplifies the header CTA into a
+ * round button.
+ * ========================================================================= */
+
+/* Collapse the full search field to its icon-only toggle a step earlier
+ * than the full mobile breakpoint. Avoids the squeeze zone where the
+ * inline desktop nav + 320px search field + CTA together exceed the
+ * header bar, which previously pushed the Cmd+K badge over the CTA. */
+@media (max-width: 1024px) {
+  .header-search {
+    display: none;
+  }
+  .header-search-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Key Features 3-col collapses to 2-col at tablet width. */
+  .key-features-grid.kf-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Hide the full-width search input on tablets and narrower. */
+  .header-search {
+    display: none;
+  }
+  /* Show the icon-only search trigger in its place. */
+  .header-search-toggle {
+    display: inline-flex;
+  }
+  /* Reveal the hamburger menu trigger. */
+  .menu-toggle {
+    display: inline-flex;
+  }
+  /* Hide the inline desktop nav (collapsed into the mobile panel). */
+  .site-header-bar > nav {
+    display: none;
+  }
+  /* Header CTA collapses into a 44x44 circular icon-only button. */
+  .site-header-bar > .btn-blue.btn-compact {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+  }
+  /* Keep the arrow icon visible after the font-size collapse above. */
+  .site-header-bar > .btn-blue.btn-compact .btn-compact-icon {
+    font-size: 0.8125rem;
+  }
+  /* Stats grid drops to a 2-up layout. */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Feature blocks stack vertically. */
+  .features-2x2 {
+    grid-template-columns: 1fr;
+  }
+  /* Project Details bento collapses to single column. */
+  .details-bento {
+    grid-template-columns: 1fr;
+  }
+  /* Key Features all collapse to single column. */
+  .key-features-grid.kf-2,
+  .key-features-grid.kf-3 {
+    grid-template-columns: 1fr;
+  }
+  /* Tighten gap between adjacent .section-tight sections on single-project
+   * pages so the stacked cards (Overview, Project Details, Screenshots,
+   * Key Features, Feature blocks, Related) sit closer together. */
+  body.single .section-tight {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  /* Two-column project layout stacks. */
+  .twocol {
+    grid-template-columns: 1fr;
+  }
+  /* Reset desktop staircase placements so the heading + body stack naturally
+   * in the collapsed single-column flow. */
+  .twocol > :first-child,
+  .twocol > .prose-readable {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  /* Prev/next cards stack. */
+  .prevnext-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Archive hero loses its count card column. */
+  .archive-card {
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    padding: 28px;
+  }
+  /* Count card moves to the next row, full-width. */
+  .archive-count {
+    grid-column: 1 / -1;
+  }
+  /* Contact form takes full width (info sidebar moves below). */
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  /* FAQ stacks into a single column. */
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Footer collapses into a single column. */
+  .site-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================================================================
+ * 5. RESPONSIVE OVERRIDES (max-width: 640px)
+ * Tighter mobile spacing for the header, hero, sections, and form rows.
+ * ========================================================================= */
+
+@media (max-width: 640px) {
+  /* Tighter horizontal padding on every fluid container at mobile widths. */
+  .container-bento,
+  .container-narrow,
+  .site-header-bar,
+  .site-footer-grid {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  /* Shrink the header bar. */
+  .site-header-bar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+  /* Slightly smaller brand mark on mobile. */
+  .brand {
+    font-size: 1rem;
+  }
+  /* Reduce section padding to free vertical space. */
+  .section-bento {
+    padding: 56px 0;
+  }
+  .section-tight {
+    padding: 40px 0;
+  }
+  /* Home hero gets tighter top padding. */
+  .hero {
+    padding-top: 64px;
+    padding-bottom: 32px;
+  }
+  /* CTA card pads inward for narrow viewports. */
+  .cta-purchase {
+    padding: 48px 24px;
+  }
+  /* Generic + form cards shrink padding. */
+  .card,
+  .form-card {
+    padding: 24px;
+  }
+  /* Work-grid images grow slightly so they don't look postage-stamp on mobile. */
+  .work-image {
+    height: 200px;
+  }
+  /* Tighter gap between gallery thumbs. */
+  .gallery-thumbs {
+    gap: 10px;
+  }
+  /* Smaller captions on the gallery thumbs. */
+  .gallery-thumb figcaption {
+    font-size: 0.6875rem;
+    padding: 8px 10px;
+  }
+  /* Stack the two-up form rows. */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  /* Tighter gaps between meta-row items. */
+  .meta-row {
+    gap: 18px;
+  }
+  /* Prev / next cards stack their contents vertically. */
+  .next-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+/* =========================================================================
+ * 6. PAGE-SCOPED HOOKS
+ * Body-class selectors that fine-tune section padding per view. The
+ * specificity here intentionally beats the layered component rules so
+ * editors get a predictable rhythm per page.
+ * ========================================================================= */
+
+/* Tighter top padding for the home hero (relies on body.home being added by WP). */
+body.home .hero {
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+/* Compact vertical rhythm between sections on the home page. */
+body.home .section-bento {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+/* Extra breathing room before the footer on the home page. */
+body.home .section-bento:last-of-type {
+  padding-bottom: 56px;
+}
+
+/* Centred + left-aligned lead paragraph variant scoped to the home hero. */
+body.home .hero p.lead {
+  display: block;
+  width: fit-content;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Tighter sections on single posts. */
+body.single .section-tight {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+/* Remove the bottom padding under the single-project hero. */
+body.single .hero-project {
+  padding-bottom: 0;
+}
+
+/* Tighter spacing for archive / search hero blocks. */
+body.archive .archive-hero,
+body.search .archive-hero {
+  padding-top: 20px;
+  padding-bottom: 8px;
+}
+body.archive .section-tight,
+body.search .section-tight {
+  padding-top: 24px;
+}
+
+/* When the contact hero contains a filter bar (Projects Index), tighten
+ * the top/bottom rhythm so the row sits closer to the heading. */
+.contact-hero:has(.filter-bar) {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+.contact-hero:has(.filter-bar) + section.section-tight {
+  padding-top: 24px;
+}
+
+/* Skills-page-specific section padding (matches both the modern body class
+ * and the legacy `page-template-skills` body class produced by older WP). */
+body[class*="page-template-template-skills"] .section-bento:first-of-type,
+body.page-template-skills .section-bento:first-of-type {
+  padding-top: 24px;
+}
+body[class*="page-template-template-skills"] .contact-hero,
+body.page-template-skills .contact-hero {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+body[class*="page-template-template-skills"] #skills,
+body.page-template-skills #skills {
+  padding-top: 20px;
+  padding-bottom: 24px;
+}
+body[class*="page-template-template-skills"] #contact-cta,
+body.page-template-skills #contact-cta {
+  padding-top: 24px;
+}
+
+/* Pull the FAQ section closer to the form when both are on the same page. */
+.section-bento:has(.faq-grid) {
+  padding-top: 28px;
+}
+
+/* =========================================================================
+ * 7. PROSE / ENTRY CONTENT
+ * Styling for the_content() output on pages and posts. Lives outside the
+ * components layer so the typography rules pick up CSS custom properties
+ * from any future theme that swaps the palette.
+ * ========================================================================= */
+
+/* Base reading typography for page bodies + project overviews. */
+.entry-content,
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Vertical rhythm between top-level blocks (rather than top margins on Hs). */
+.entry-content > * + *,
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+/* Reset default paragraph margin so the > * + * rule above wins. */
+.entry-content p,
+.prose p {
+  margin: 0;
+}
+
+/* Heading scale inside prose content. */
+.entry-content h2,
+.prose h2 {
+  font-size: clamp(22px, 3.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-top: 1.8em;
+}
+.entry-content h3,
+.prose h3 {
+  font-size: clamp(19px, 2.6vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-top: 1.6em;
+}
+.entry-content h4,
+.prose h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 1.4em;
+}
+
+/* List indentation. */
+.entry-content ul,
+.entry-content ol,
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+/* Disc bullets for unordered lists. */
+.entry-content ul,
+.prose ul {
+  list-style: disc;
+}
+/* Decimal markers for ordered lists. */
+.entry-content ol,
+.prose ol {
+  list-style: decimal;
+}
+/* Vertical gap between list items. */
+.entry-content li + li,
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+/* Inline links inside prose content. */
+.entry-content a,
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.entry-content a:hover,
+.prose a:hover {
+  color: var(--accent-dk);
+}
+
+/* Pull-quote styling for blockquotes inside prose content. */
+.entry-content blockquote,
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 18px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Inline code chip. */
+.entry-content code,
+.prose code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* Block code panel. */
+.entry-content pre,
+.prose pre {
+  background: #1d1d1f;
+  color: #f5f5f7;
+  padding: 18px 20px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+/* Strip inline-code styling when nested inside a <pre>. */
+.entry-content pre code,
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* Inline images keep their aspect ratio and pick up the rounded corner. */
+.entry-content img,
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* =========================================================================
+ * 8. BREAKPOINT CONTAINER MAX-WIDTHS
+ * Apply progressively wider max-widths to the fluid containers, mirroring
+ * Tailwind's default breakpoint scale.
+ * ========================================================================= */
+
+@media (min-width: 640px) {
+  .container-bento,
+  .site-header-bar,
+  .site-footer-grid {
+    max-width: 640px;
+  }
+}
+@media (min-width: 768px) {
+  .container-bento,
+  .site-header-bar,
+  .site-footer-grid {
+    max-width: 768px;
+  }
+}
+@media (min-width: 1024px) {
+  .container-bento,
+  .site-header-bar,
+  .site-footer-grid {
+    max-width: 1024px;
+  }
+}
+@media (min-width: 1280px) {
+  .container-bento,
+  .site-header-bar,
+  .site-footer-grid {
+    max-width: 1280px;
+  }
+}
+@media (min-width: 1536px) {
+  .container-bento,
+  .site-header-bar,
+  .site-footer-grid {
+    max-width: 1536px;
+  }
+}
+
+/* =========================================================================
+ * 9. REDUCED-MOTION SUPPORT
+ * Strip every CSS animation, transition, and smooth scroll when the
+ * visitor has opted into reduced motion at the OS level.
+ * ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================================
+ * 10. SCREENSHOT GALLERY THUMBNAILS (standalone, not @layered)
+ * Visual chrome for the inline gallery used on single-project pages.
+ * Lives outside @layer components so it can override Tailwind utilities.
+ * ========================================================================= */
+
+/* Outer chrome for each thumbnail tile (rendered as <button> or <a>). */
+.gallery-thumb {
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  font-family: inherit;
+  color: inherit;
+}
+/* Visible focus ring for keyboard navigation. */
+.gallery-thumb:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* "Currently viewed" state mirrored from the lightbox via JS. */
+.gallery-thumb.active {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Slight image zoom on hover for a soft tactile feedback. */
+.gallery-thumb img {
+  transition: transform 0.5s ease;
+}
+.gallery-thumb:hover img {
+  transform: scale(1.05);
+}
+
+/* Tiny "1", "2", ... index badge in the corner of each thumb. */
+.thumb-num {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+/* Dark overlay that fades in on hover, centring the zoom-circle. */
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Reveal the overlay when the thumb is hovered or keyboard-focused. */
+.gallery-thumb:hover .thumb-overlay,
+.gallery-thumb:focus-visible .thumb-overlay {
+  opacity: 1;
+}
+
+/* White circular badge with a magnifying-glass icon at its centre. */
+.zoom-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+}
+/* The accent-colored icon inside the zoom circle. */
+.zoom-circle i {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+/* =========================================================================
+ * 11. LIGHTBOX MODAL
+ * Full-screen overlay shown by assets/js/lightbox.js when the
+ * `single_screens_lightbox` Theme Option is enabled. The default state is
+ * hidden; .open is toggled by the JS.
+ * ========================================================================= */
+
+/* Lightbox backdrop. Lives outside @layer so it always tops everything. */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  backdrop-filter: blur(8px);
+}
+/* Reveal state added by the JS. */
+#lightbox.open {
+  display: flex;
+}
+
+/* Top bar inside the lightbox (counter + title + actions). */
+#lightbox-header {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+/* Left side of the header - counter + title. */
+#lightbox-header .lb-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Right side of the header - download + close. */
+#lightbox-header .lb-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Middle row - prev arrow | image | next arrow. */
+#lightbox-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  overflow: hidden;
+}
+/* Wrapper that constrains the image height. */
+#lightbox-img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  max-height: 65vh;
+}
+/* The active full-size screenshot. */
+#lightbox-img {
+  max-width: 100%;
+  max-height: 65vh;
+  border-radius: 16px;
+  object-fit: contain;
+  transition: opacity 0.15s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* "Switching" state used during prev/next transitions. */
+#lightbox-img.switching {
+  opacity: 0;
+}
+
+/* Round prev/next navigation buttons. */
+.lb-arrow {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+  backdrop-filter: blur(8px);
+}
+.lb-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Italic caption line beneath the image. */
+#lightbox-caption {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8125rem;
+  text-align: center;
+  font-style: italic;
+  max-width: 600px;
+  margin: 0;
+}
+/* Tiny keyboard hint at the bottom of the lightbox. */
+#lb-hint {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.6875rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* Horizontal scrollable filmstrip of thumbnails at the bottom. */
+#lightbox-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 1000px;
+  padding: 4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+/* Thin webkit scrollbar styling for the filmstrip. */
+#lightbox-strip::-webkit-scrollbar {
+  height: 4px;
+}
+#lightbox-strip::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* Each filmstrip thumbnail. */
+.strip-thumb {
+  width: 64px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  padding: 0;
+  background: transparent;
+}
+.strip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.strip-thumb:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+/* "Currently viewed" filmstrip thumb. */
+.strip-thumb.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.4);
+}
+
+/* "1 / 5" counter inside the lightbox header. */
+#lb-counter {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+/* Screenshot label next to the counter ("Screenshot 1"). */
+#lb-title-text {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.75rem;
+}
+
+/* Download / Save link in the lightbox header. */
+.lb-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.lb-action-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Square close button in the lightbox header. */
+.lb-close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.lb-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Mobile lightbox: shorter image height, hide filmstrip + hint.
+ * Arrows stay 44x44 for finger-driven taps. */
+@media (max-width: 600px) {
+  #lightbox-img {
+    max-height: 55vh;
+  }
+  #lightbox-strip {
+    display: none;
+  }
+  #lb-hint {
+    display: none;
+  }
+}
+
+/* =========================================================================
+ * 12. CONTACT WIZARD (multi-step quote form)
+ *
+ * Styles the "Contact (Wizard)" page template: stepper, service cards,
+ * budget slider, timeline pills, review summary, and the sticky sidebar
+ * (availability card, quick-contact links, tech pills). Sits outside
+ * @layer components so its custom rules win against Tailwind utilities
+ * without needing !important.
+ * ========================================================================= */
+
+/* Wizard hero (eyebrow chip / split-accent headline / lead / trust grid) -- */
+
+.wizard-hero {
+  padding: 32px 0 32px;
+}
+
+.wizard-hero .container-narrow {
+  text-align: center;
+  max-width: 720px;
+}
+
+.wizard-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #0071e3);
+}
+
+.wizard-hero-eyebrow i {
+  font-size: 0.75rem;
+}
+
+.wizard-hero-title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--text, #1d1d1f);
+}
+
+.wizard-hero-title-accent {
+  color: var(--accent, #0071e3);
+}
+
+.wizard-hero-lead {
+  font-size: 1.0625rem;
+  color: var(--muted, #6e6e73);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* Trust-bar grid (4 quick-fact cards under the hero) */
+
+.wizard-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 32px 0 16px;
+}
+
+.wizard-trust-card {
+  background: var(--card, #fff);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+  padding: 20px;
+  text-align: center;
+}
+
+.wizard-trust-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--accent, #0071e3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+.wizard-trust-icon i {
+  font-size: 1.125rem;
+}
+
+.wizard-trust-card[data-tone="green"]  .wizard-trust-icon { background: rgba(52, 199, 89, 0.10);  color: #34c759; }
+.wizard-trust-card[data-tone="purple"] .wizard-trust-icon { background: rgba(175, 82, 222, 0.08); color: #af52de; }
+.wizard-trust-card[data-tone="red"]    .wizard-trust-icon { background: rgba(255, 55, 95, 0.08);  color: #ff375f; }
+.wizard-trust-card[data-tone="orange"] .wizard-trust-icon { background: rgba(255, 149, 0, 0.10);  color: #ff9500; }
+.wizard-trust-card[data-tone="yellow"] .wizard-trust-icon { background: rgba(255, 204, 0, 0.12);  color: #946800; }
+.wizard-trust-card[data-tone="gray"]   .wizard-trust-icon { background: rgba(0, 0, 0, 0.06);      color: #6e6e73; }
+
+.wizard-trust-title {
+  font-weight: 800;
+  font-size: 0.9375rem;
+  margin-bottom: 2px;
+  color: var(--text, #1d1d1f);
+}
+
+.wizard-trust-body {
+  font-size: 0.75rem;
+  color: var(--muted, #6e6e73);
+}
+
+@media (max-width: 640px) {
+  .wizard-trust-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wizard-hero {
+    padding: 20px 0 24px;
+  }
+}
+
+.contact-layout--wizard {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-layout--wizard.is-success,
+.contact-layout--wizard-full {
+  grid-template-columns: 1fr;
+}
+
+.wizard-main {
+  min-width: 0;
+}
+
+.wizard {
+  display: block;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Stepper ---------------------------------------------------------------- */
+
+.wizard-stepper {
+  background: var(--card, #fff);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+  padding: 24px 32px;
+  margin-bottom: 24px;
+}
+
+.wizard-stepper-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.step-dot.active {
+  background: var(--accent, #0071e3);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+}
+
+.step-dot.completed {
+  background: #34c759;
+  color: #fff;
+}
+
+.step-dot.inactive {
+  background: rgba(0, 0, 0, 0.07);
+  color: var(--muted, #6e6e73);
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.07);
+  transition: background 0.3s ease;
+}
+
+.step-line.completed {
+  background: #34c759;
+}
+
+.wizard-stepper-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.wizard-stepper-labels span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted, #6e6e73);
+  width: 36px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.wizard-stepper-labels span.is-current {
+  color: var(--accent, #0071e3);
+  font-weight: 700;
+}
+
+/* Step container --------------------------------------------------------- */
+
+.wizard-step {
+  display: block;
+}
+
+.wizard[data-wizard].is-js .wizard-step {
+  display: none;
+}
+
+.wizard[data-wizard].is-js .wizard-step.is-active {
+  display: block;
+}
+
+.wizard-card {
+  padding: 36px;
+  margin-bottom: 20px;
+}
+
+.wizard-lede {
+  font-size: 0.875rem;
+  color: var(--muted, #6e6e73);
+  margin: 6px 0 28px;
+  line-height: 1.55;
+}
+
+/* Service cards ---------------------------------------------------------- */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.service-card {
+  position: relative;
+  background: var(--bg, #f5f5f7);
+  border: 2px solid rgba(0, 0, 0, 0.07);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.service-card:hover {
+  border-color: rgba(0, 113, 227, 0.3);
+  background: rgba(0, 113, 227, 0.02);
+}
+
+.service-card:focus-within {
+  outline: 2px solid var(--accent, #0071e3);
+  outline-offset: 2px;
+}
+
+.service-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.service-card:has(.service-input:checked),
+.service-card.is-selected {
+  border-color: var(--accent, #0071e3);
+  background: rgba(0, 113, 227, 0.04);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+
+.check-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.check-icon i {
+  font-size: 0.625rem;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.service-card:has(.service-input:checked) .check-icon,
+.service-card.is-selected .check-icon {
+  background: var(--accent, #0071e3);
+}
+
+.service-card:has(.service-input:checked) .check-icon i,
+.service-card.is-selected .check-icon i {
+  opacity: 1;
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(0, 113, 227, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, #0071e3);
+}
+
+.service-icon i {
+  font-size: 1.25rem;
+}
+
+.service-card[data-tone="purple"] .service-icon { background: rgba(175, 82, 222, 0.08); color: #af52de; }
+.service-card[data-tone="green"]  .service-icon { background: rgba(52, 199, 89, 0.10);  color: #34c759; }
+.service-card[data-tone="red"]    .service-icon { background: rgba(255, 55, 95, 0.08);  color: #ff375f; }
+.service-card[data-tone="orange"] .service-icon { background: rgba(255, 149, 0, 0.10);  color: #ff9500; }
+.service-card[data-tone="yellow"] .service-icon { background: rgba(255, 204, 0, 0.12);  color: #946800; }
+
+.service-title {
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--text, #1d1d1f);
+}
+
+.service-blurb {
+  font-size: 0.6875rem;
+  color: var(--muted, #6e6e73);
+  line-height: 1.4;
+}
+
+/* Budget slider ---------------------------------------------------------- */
+
+.budget-card {
+  background: var(--bg, #f5f5f7);
+  border: 1.5px solid rgba(0, 0, 0, 0.07);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 4px;
+}
+
+.budget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.budget-min,
+.budget-max {
+  font-size: 0.8125rem;
+  color: var(--muted, #6e6e73);
+  font-weight: 600;
+}
+
+.budget-display {
+  text-align: center;
+}
+
+.budget-amount {
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--accent, #0071e3);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.budget-caption {
+  font-size: 0.6875rem;
+  color: var(--muted, #6e6e73);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.budget-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 100px;
+  background: linear-gradient(
+    to right,
+    var(--accent, #0071e3) 0%,
+    var(--accent, #0071e3) 18.4%,
+    rgba(0, 0, 0, 0.07) 18.4%,
+    rgba(0, 0, 0, 0.07) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.budget-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent, #0071e3);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.35);
+  border: 3px solid #fff;
+  transition: transform 0.15s ease;
+}
+
+.budget-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.budget-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent, #0071e3);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.35);
+  border: 3px solid #fff;
+}
+
+/* Timeline pills --------------------------------------------------------- */
+
+.timeline-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.timeline-pill {
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 2px solid rgba(0, 0, 0, 0.07);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted, #6e6e73);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  font-family: inherit;
+}
+
+.timeline-pill:hover {
+  border-color: rgba(0, 113, 227, 0.3);
+  color: var(--accent, #0071e3);
+}
+
+.timeline-pill.selected {
+  background: var(--accent, #0071e3);
+  color: #fff;
+  border-color: var(--accent, #0071e3);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+}
+
+/* Review step ------------------------------------------------------------ */
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.review-cell {
+  background: var(--bg, #f5f5f7);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.review-cell--full {
+  margin-bottom: 24px;
+}
+
+.review-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted, #6e6e73);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.review-value {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text, #1d1d1f);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.review-sub {
+  font-size: 0.75rem;
+  color: var(--muted, #6e6e73);
+  margin-top: 4px;
+}
+
+.review-budget {
+  font-weight: 800;
+  font-size: 1.375rem;
+  color: var(--accent, #0071e3);
+}
+
+.review-description {
+  font-size: 0.875rem;
+  color: #2c2c2e;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.review-empty {
+  color: var(--muted, #6e6e73);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.review-services-pill {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--accent, #0071e3);
+}
+
+.review-references {
+  flex-wrap: wrap;
+  word-break: break-word;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.review-references a {
+  color: var(--accent, #0071e3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.review-references a:hover {
+  text-decoration: none;
+}
+
+.review-services-pill[data-tone="purple"] { background: rgba(175, 82, 222, 0.1);  color: #af52de; }
+.review-services-pill[data-tone="green"]  { background: rgba(52, 199, 89, 0.12);  color: #1a7f37; }
+.review-services-pill[data-tone="red"]    { background: rgba(255, 55, 95, 0.1);   color: #ff375f; }
+.review-services-pill[data-tone="orange"] { background: rgba(255, 149, 0, 0.1);   color: #c93400; }
+.review-services-pill[data-tone="yellow"] { background: rgba(255, 204, 0, 0.12);  color: #946800; }
+
+/* Actions ---------------------------------------------------------------- */
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.wizard-actions--end {
+  justify-content: flex-end;
+}
+
+.wizard-back {
+  padding: 14px 24px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted, #6e6e73);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.wizard-back:hover {
+  color: var(--text, #1d1d1f);
+}
+
+.wizard-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Success state ---------------------------------------------------------- */
+
+.wizard-success {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.wizard-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(52, 199, 89, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.wizard-success-icon i {
+  font-size: 2rem;
+  color: #34c759;
+}
+
+.wizard-success h2 {
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.wizard-success p {
+  font-size: 1rem;
+  color: var(--muted, #6e6e73);
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto 28px;
+}
+
+/* Sidebar ---------------------------------------------------------------- */
+
+.wizard-sidebar {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Availability card (dark) */
+
+.wizard-availability {
+  background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 100%);
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.wizard-availability-glow {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(52, 199, 89, 0.1);
+  pointer-events: none;
+}
+
+.wizard-availability-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.wizard-availability-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.wizard-availability-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 8px rgba(52, 199, 89, 0.6);
+  animation: wizard-pulse 2s infinite;
+}
+
+@keyframes wizard-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+.wizard-availability-title {
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: #fff;
+}
+
+.wizard-availability-body {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.wizard-availability-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.wizard-availability-next i {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+}
+
+/* Quick-contact card */
+
+.wizard-quick {
+  padding: 24px;
+}
+
+.wizard-quick-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #0071e3);
+  margin-bottom: 16px;
+}
+
+.wizard-quick-eyebrow i {
+  margin-right: 4px;
+}
+
+.wizard-quick-body {
+  font-size: 0.8125rem;
+  color: var(--muted, #6e6e73);
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+.wizard-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wizard-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg, #f5f5f7);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s ease;
+}
+
+.wizard-quick-link:hover {
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.wizard-quick-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(0, 113, 227, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent, #0071e3);
+}
+
+.wizard-quick-icon i {
+  font-size: 0.875rem;
+}
+
+.wizard-quick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wizard-quick-label {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--text, #1d1d1f);
+}
+
+.wizard-quick-value {
+  font-size: 0.75rem;
+  color: var(--muted, #6e6e73);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tech-pills card */
+
+.wizard-tech {
+  padding: 24px;
+}
+
+.wizard-tech-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #0071e3);
+  margin-bottom: 14px;
+}
+
+.wizard-tech-eyebrow i {
+  margin-right: 4px;
+}
+
+.wizard-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wizard-tech-pill {
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+/* Pill tones - scoped fallbacks; theme already defines global .pill-* tokens. */
+.wizard-tech-pill.pill-blue   { background: rgba(0, 113, 227, 0.10);  color: #0071e3; }
+.wizard-tech-pill.pill-purple { background: rgba(175, 82, 222, 0.10); color: #af52de; }
+.wizard-tech-pill.pill-green  { background: rgba(52, 199, 89, 0.12);  color: #1a7f37; }
+.wizard-tech-pill.pill-red    { background: rgba(255, 55, 95, 0.10);  color: #ff375f; }
+.wizard-tech-pill.pill-orange { background: rgba(255, 149, 0, 0.10);  color: #c93400; }
+.wizard-tech-pill.pill-yellow { background: rgba(255, 204, 0, 0.12);  color: #946800; }
+.wizard-tech-pill.pill-gray   { background: rgba(0, 0, 0, 0.06);      color: #6e6e73; }
+
+/* Wizard responsive overrides ------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .contact-layout--wizard {
+    grid-template-columns: 1fr;
+  }
+  .wizard-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+  .wizard-card {
+    padding: 24px;
+  }
+  .wizard-stepper {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wizard-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+ * FLOATING SCROLL-TO-TOP BUTTON
+ *
+ * Hidden until JS adds `.is-visible` past the configured scroll threshold.
+ * `pointer-events:none` while hidden so it never blocks clicks under
+ * itself. Reduced-motion users get an instant fade (no transform) via
+ * the prefers-reduced-motion media query at the bottom.
+ * ========================================================================= */
+
+.scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top:hover,
+.scroll-top:focus-visible {
+  background: #0058c5;
+  box-shadow: 0 8px 22px rgba(0, 113, 227, 0.45);
+}
+
+.scroll-top:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .scroll-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top {
+    transition: opacity 0.15s linear;
+    transform: none;
+  }
+  .scroll-top.is-visible {
+    transform: none;
+  }
+}
+
+/* =========================================================================
+ * SERVICES PAGE - service cards + process steps
+ *
+ * The hero reuses .contact-hero / .container-bento / .headline / .lead so
+ * no new typography hooks are required here. .services-grid renders the
+ * service cards as a responsive 1->2->3-column layout; each card's tone
+ * class (.tone-blue ...) controls the gradient head + icon tint + check
+ * color. .process-grid renders the numbered steps as a flush 4-up grid
+ * that collapses to 2 columns on tablet and 1 column on phone.
+ * ========================================================================= */
+
+/* Services-page hero - left-aligned, plain text lead, mockup-matched
+   sizing. Does NOT reuse `.contact-hero` (centered, 24px pad) or `.lead`
+   (white card background) because the mockup wants a flat editorial
+   layout: eyebrow + large fluid headline + muted lead paragraph. */
+.svc-hero {
+  padding: 32px 0 24px;
+}
+
+/* Pull the first section (service cards) closer to the hero - default
+   `.section-tight { padding: 56px 0 }` leaves too much air between the
+   intro paragraph and the cards on this layout. */
+.svc-hero + .section-tight {
+  padding-top: 16px;
+}
+
+.svc-hero-inner {
+  max-width: 800px;
+}
+
+.svc-hero-eyebrow {
+  margin: 0 0 16px;
+}
+
+.svc-hero-headline {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #1d1d1f;
+  margin: 0 0 20px;
+}
+
+.svc-hero-headline .text-accent {
+  color: #0071e3;
+}
+
+.svc-hero-lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #6e6e73;
+  max-width: 560px;
+  margin: 0;
+}
+
+/* `auto-fit, minmax(260px, 1fr)` adapts to the configured card count:
+   at a 1120px container, 4 cards fit on one row (~260px each); 5+ wrap
+   to a second row; on tablet/phone the cards collapse naturally without
+   needing per-count breakpoint rules. */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* `.svc-card` (not `.service-card`) avoids the wizard contact-form's
+   existing `.service-card` radio-tile class, which sets padding, flex
+   layout, and borders that would clobber this gradient-head card. */
+.svc-card.card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.svc-card-head {
+  padding: 32px 28px 24px;
+  background: linear-gradient(135deg, rgba(0, 113, 227, 0.08) 0%, rgba(0, 199, 190, 0.06) 100%);
+}
+
+.svc-card.tone-purple .svc-card-head {
+  background: linear-gradient(135deg, rgba(175, 82, 222, 0.08) 0%, rgba(0, 113, 227, 0.06) 100%);
+}
+
+.svc-card.tone-green .svc-card-head {
+  background: linear-gradient(135deg, rgba(52, 199, 89, 0.08) 0%, rgba(0, 199, 190, 0.06) 100%);
+}
+
+.svc-card.tone-orange .svc-card-head {
+  background: linear-gradient(135deg, rgba(255, 149, 0, 0.10) 0%, rgba(255, 55, 95, 0.06) 100%);
+}
+
+.svc-card.tone-red .svc-card-head {
+  background: linear-gradient(135deg, rgba(255, 55, 95, 0.10) 0%, rgba(175, 82, 222, 0.06) 100%);
+}
+
+.svc-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071e3;
+  font-size: 1.375rem;
+}
+
+.svc-card.tone-purple .svc-icon-box { background: rgba(175, 82, 222, 0.12); color: #af52de; }
+.svc-card.tone-green  .svc-icon-box { background: rgba(52, 199, 89, 0.14);  color: #1a7f37; }
+.svc-card.tone-orange .svc-icon-box { background: rgba(255, 149, 0, 0.14);  color: #c93400; }
+.svc-card.tone-red    .svc-icon-box { background: rgba(255, 55, 95, 0.12);  color: #ff375f; }
+
+.svc-card-body {
+  padding: 28px;
+}
+
+.svc-card-body .h-card {
+  font-size: 1.125rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.svc-card-body .body-muted {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.svc-check-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.svc-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: #3a3a3c;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.svc-check-list li:last-child {
+  margin-bottom: 0;
+}
+
+.svc-check-icon {
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #0071e3;
+}
+
+.svc-card.tone-purple .svc-check-icon { color: #af52de; }
+.svc-card.tone-green  .svc-check-icon { color: #1a7f37; }
+.svc-card.tone-orange .svc-check-icon { color: #c93400; }
+.svc-card.tone-red    .svc-check-icon { color: #ff375f; }
+
+.svc-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #1d1d1f;
+  background: transparent;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  border-radius: 100px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.svc-cta:hover,
+.svc-cta:focus-visible {
+  border-color: #0071e3;
+  color: #0071e3;
+  background: rgba(0, 113, 227, 0.04);
+}
+
+.svc-card.tone-purple .svc-cta:hover { border-color: #af52de; color: #af52de; background: rgba(175, 82, 222, 0.05); }
+.svc-card.tone-green  .svc-cta:hover { border-color: #1a7f37; color: #1a7f37; background: rgba(52, 199, 89, 0.06); }
+.svc-card.tone-orange .svc-cta:hover { border-color: #c93400; color: #c93400; background: rgba(255, 149, 0, 0.06); }
+.svc-card.tone-red    .svc-cta:hover { border-color: #ff375f; color: #ff375f; background: rgba(255, 55, 95, 0.05); }
+
+/* Process steps ---------------------------------------------------------- */
+
+.process-card {
+  padding: 48px;
+}
+
+.process-title {
+  margin-bottom: 40px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.process-grid[data-steps="1"] { grid-template-columns: 1fr; }
+.process-grid[data-steps="2"] { grid-template-columns: repeat(2, 1fr); }
+.process-grid[data-steps="3"] { grid-template-columns: repeat(3, 1fr); }
+.process-grid[data-steps="5"],
+.process-grid[data-steps="6"] { grid-template-columns: repeat(3, 1fr); }
+
+.process-step {
+  border-left: 3px solid rgba(0, 113, 227, 0.15);
+  padding-left: 20px;
+}
+
+.process-step-num {
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 800;
+  color: rgba(0, 113, 227, 0.18);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.process-step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.process-step-body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #6e6e73;
+}
+
+/* Services responsive overrides ----------------------------------------- */
+
+@media (max-width: 960px) {
+  .svc-hero {
+    padding: 24px 0 16px;
+  }
+  .svc-hero + .section-tight {
+    padding-top: 12px;
+  }
+  .process-card {
+    padding: 32px 24px;
+  }
+  .process-grid,
+  .process-grid[data-steps="3"],
+  .process-grid[data-steps="5"],
+  .process-grid[data-steps="6"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .svc-hero {
+    padding: 20px 0 12px;
+  }
+  .svc-hero + .section-tight {
+    padding-top: 8px;
+  }
+  .process-grid,
+  .process-grid[data-steps="2"],
+  .process-grid[data-steps="3"],
+  .process-grid[data-steps="5"],
+  .process-grid[data-steps="6"] {
+    grid-template-columns: 1fr;
+  }
+}
+

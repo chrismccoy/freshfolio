@@ -1,0 +1,277 @@
+.freshfolio-options-wrap {
+  max-width: 1200px;
+}
+
+.freshfolio-tabs {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  margin-top: 16px;
+}
+
+.freshfolio-tabs-nav {
+  display: flex;
+  flex-direction: column;
+  background: #f6f7f7;
+  border-right: 1px solid #c3c4c7;
+  padding: 12px 0;
+}
+
+.freshfolio-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1d2327;
+  border-left: 3px solid transparent;
+}
+
+.freshfolio-tab-btn:hover {
+  background: #fff;
+  color: #2271b1;
+}
+
+.freshfolio-tab-btn.is-active {
+  background: #fff;
+  color: #2271b1;
+  border-left-color: #2271b1;
+  font-weight: 600;
+}
+
+.freshfolio-tab-btn .dashicons {
+  color: inherit;
+}
+
+.freshfolio-tabs-panels {
+  padding: 20px 28px 28px;
+}
+
+.freshfolio-tab-panel[hidden] {
+  display: none;
+}
+
+.freshfolio-tab-panel h2 {
+  margin-top: 0;
+}
+
+.freshfolio-tab-panel .form-table th {
+  width: 200px;
+  padding-left: 0;
+}
+
+.freshfolio-tab-panel input[type="text"],
+.freshfolio-tab-panel input[type="email"],
+.freshfolio-tab-panel input[type="url"],
+.freshfolio-tab-panel textarea {
+  width: 100%;
+  max-width: 640px;
+}
+
+.freshfolio-tab-panel textarea {
+  min-height: 90px;
+}
+
+@media (max-width: 782px) {
+  .freshfolio-tabs {
+    grid-template-columns: 1fr;
+  }
+  .freshfolio-tabs-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid #c3c4c7;
+  }
+  .freshfolio-tab-btn {
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+  .freshfolio-tab-btn.is-active {
+    border-left: 0;
+    border-bottom-color: #2271b1;
+  }
+}
+
+.freshfolio-options-wrap .settings-error {
+  display: none;
+}
+
+.freshfolio-toast-stack {
+  position: fixed;
+  top: 56px;
+  right: 24px;
+  z-index: 100200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  max-width: calc(100vw - 48px);
+}
+
+.freshfolio-toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 12px 18px;
+  border-radius: 8px;
+  background: #00a32a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  min-width: 260px;
+  max-width: 380px;
+  opacity: 0;
+  transform: translateX(12px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  pointer-events: auto;
+}
+
+.freshfolio-toast.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.freshfolio-toast.is-error {
+  background: #d63638;
+}
+
+.freshfolio-toast.is-pending {
+  background: #3a3a3c;
+}
+
+.freshfolio-toast-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.freshfolio-toast-close {
+  all: unset;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.freshfolio-toast-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.freshfolio-toast-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.freshfolio-tab-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.freshfolio-tab-save:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.freshfolio-tab-btn {
+  position: relative;
+}
+
+.freshfolio-tab-dirty {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0b849;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.freshfolio-tab-dirty[hidden] {
+  display: none;
+}
+
+.freshfolio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100100;
+  background: rgba(15, 15, 17, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.freshfolio-modal-backdrop.is-visible {
+  opacity: 1;
+}
+
+.freshfolio-modal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  padding: 28px 28px 22px;
+  max-width: 440px;
+  width: 100%;
+  transform: translateY(8px);
+  transition: transform 180ms ease;
+}
+
+.freshfolio-modal-backdrop.is-visible .freshfolio-modal {
+  transform: translateY(0);
+}
+
+.freshfolio-modal h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.freshfolio-modal p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: #3c3c43;
+  line-height: 1.5;
+}
+
+.freshfolio-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.freshfolio-tab-reset {
+  color: #b32d2e;
+}
+.freshfolio-tab-reset:hover {
+  color: #8a1f11;
+  background: rgba(214, 54, 56, 0.08);
+}
+
+.freshfolio-tab-reset:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.freshfolio-modal .button-primary.is-danger {
+  background: #d63638;
+  border-color: #d63638;
+  color: #fff;
+}
+.freshfolio-modal .button-primary.is-danger:hover {
+  background: #b32d2e;
+  border-color: #b32d2e;
+}
